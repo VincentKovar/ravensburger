@@ -1,0 +1,14 @@
+{
+  "demo_mode": true,
+  "show_unofficial_banner": true,
+  "default_tag_filter": ["researched", "assumed", "synthetic", "TBA"],
+  "default_fee_preset": "legacy_30",
+  "lorcast": { "min_delay_ms": 100, "cache_hours": 24 },
+  "server": { "host": "127.0.0.1", "port": 8765 },
+  "feature_flags": {
+    "market_panel": true,
+    "lorcana_pulse": true,
+    "walkthrough_mode": true,
+    "live_collectors": false
+  }
+}

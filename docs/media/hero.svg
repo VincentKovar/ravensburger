@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Lorcana Digital Launch Command Center, an unofficial candidate project">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.up{opacity:0;animation:up .8s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.line{fill:none;stroke:#ffd400;stroke-width:3;stroke-dasharray:1300;stroke-dashoffset:1300;animation:draw 2.4s .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dot{animation:pulse 7s infinite}
+@keyframes pulse{0%,14%,100%{fill:#33478f}4%,9%{fill:#ffd400}}
+@media (prefers-reduced-motion:reduce){.up,.line,.dot{animation:none;opacity:1;stroke-dashoffset:0}}
+</style>
+<rect width="1200" height="340" rx="22" fill="#071b55"/>
+<text class="up" x="60" y="92" font-size="46" font-weight="800" fill="#fff">Lorcana Digital Launch Command Center</text>
+<text class="up" style="animation-delay:.25s" x="60" y="132" font-size="21" fill="#cfd9ff">A job description, turned into working tools. Every number says where it came from.</text>
+<path class="line" d="M60 232 H1140"/>
+<g fill="#33478f">
+<circle class="dot" cx="90" cy="232" r="13"/><circle class="dot" style="animation-delay:1s" cx="260" cy="232" r="13"/><circle class="dot" style="animation-delay:2s" cx="430" cy="232" r="13"/><circle class="dot" style="animation-delay:3s" cx="600" cy="232" r="13"/><circle class="dot" style="animation-delay:4s" cx="770" cy="232" r="13"/><circle class="dot" style="animation-delay:5s" cx="940" cy="232" r="13"/><circle class="dot" style="animation-delay:6s" cx="1110" cy="232" r="13"/>
+</g>
+<g fill="#fff" font-size="16" text-anchor="middle">
+<text x="90" y="268">Awareness</text><text x="260" y="268">Acquisition</text><text x="430" y="268">Activation</text><text x="600" y="268">Engagement</text><text x="770" y="268">Retention</text><text x="940" y="268">Monetization</text><text x="1110" y="268">Advocacy</text>
+</g>
+<text x="60" y="312" font-size="14" fill="#ffe9a3">Unofficial candidate project. Not affiliated with Ravensburger or Disney.</text>
+</svg>

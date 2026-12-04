@@ -1,0 +1,454 @@
+{
+  "schema": "provenance.schema.json",
+  "generated": "2026-12-04",
+  "records": [
+    {
+      "id": "M-001",
+      "category": "market",
+      "metric": "Global games market 2026 (forecast)",
+      "value": {
+        "usd_bn": 213.9,
+        "yoy_pct": 6.1
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo Global Games Market Report 2026",
+      "basis_type": "forecast",
+      "notes": null,
+      "dashboard_field": "market.global_2026"
+    },
+    {
+      "id": "M-002",
+      "category": "market",
+      "metric": "Global games market 2025 (final estimate)",
+      "value": {
+        "usd_bn": 201.6,
+        "yoy_pct": 9.1
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
+      "as_of": "2026-06",
+      "confidence": "high",
+      "sample_basis": "Newzoo estimate",
+      "basis_type": "estimate",
+      "notes": "Newzoo raised this from its September 2025 forecast of 188.8 billion, mainly on PC, direct-to-consumer and mini-game revenue (GameDev Reports)."
+    },
+    {
+      "id": "M-003",
+      "category": "market",
+      "metric": "Mobile games revenue 2026 (forecast)",
+      "value": {
+        "usd_bn": 121.1,
+        "yoy_pct": 6.8,
+        "share_of_market_pct": 57
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz and GamesIndustry.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo forecast",
+      "basis_type": "forecast",
+      "notes": null,
+      "dashboard_field": "market.mobile_2026"
+    },
+    {
+      "id": "M-004",
+      "category": "market",
+      "metric": "Mobile games revenue 2025",
+      "value": {
+        "usd_bn": 113.3,
+        "yoy_pct": 10.7
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
+      "as_of": "2026-06",
+      "confidence": "high",
+      "sample_basis": "Newzoo estimate",
+      "basis_type": "estimate",
+      "notes": null
+    },
+    {
+      "id": "M-005",
+      "category": "market",
+      "metric": "PC games revenue 2026 (forecast) and PC player-to-spender conversion",
+      "value": {
+        "usd_bn": 45.9,
+        "yoy_pct": 5.3,
+        "player_to_spender_pct": 55
+      },
+      "unit": "USD billions and percent",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo forecast",
+      "basis_type": "forecast",
+      "notes": "PC has the highest player-to-spender conversion of any platform per Newzoo.",
+      "dashboard_field": "market.pc_2026"
+    },
+    {
+      "id": "M-006",
+      "category": "market",
+      "metric": "PC games revenue 2025",
+      "value": {
+        "usd_bn": 43.6,
+        "yoy_pct": 12.0
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
+      "as_of": "2026-06",
+      "confidence": "high",
+      "sample_basis": "Newzoo estimate",
+      "basis_type": "estimate",
+      "notes": "Highest annual PC growth rate in Newzoo data."
+    },
+    {
+      "id": "M-007",
+      "category": "market",
+      "metric": "Console games revenue 2026 (forecast)",
+      "value": {
+        "usd_bn": 46.9,
+        "yoy_pct": 5.1
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo forecast",
+      "basis_type": "forecast",
+      "notes": null
+    },
+    {
+      "id": "M-008",
+      "category": "market",
+      "metric": "Players and spenders 2026 (forecast)",
+      "value": {
+        "players_bn": 3.7,
+        "players_yoy_pct": 4.4,
+        "spenders_bn": 1.65,
+        "spenders_yoy_pct": 4.7,
+        "mobile_players_bn": 3.1,
+        "avg_revenue_per_spender_usd": 129.6
+      },
+      "unit": "billions and USD",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo forecast",
+      "basis_type": "forecast",
+      "notes": "Newzoo expects conversion to stay roughly flat, so monetizing existing players matters more than adding new ones.",
+      "dashboard_field": "market.players"
+    },
+    {
+      "id": "M-009",
+      "category": "market",
+      "metric": "Mobile downloads trend, H1 2026",
+      "value": {
+        "yoy_pct": -25
+      },
+      "unit": "percent",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "sample_basis": "Newzoo H1 2026 data",
+      "basis_type": "n/a",
+      "notes": "Mobile revenue is decoupling from downloads as established games drive deeper spending from existing players. Acquisition is getting harder, which raises the value of retention and reactivation.",
+      "dashboard_field": "market.mobile_downloads"
+    },
+    {
+      "id": "M-010",
+      "category": "market",
+      "metric": "Direct-to-consumer share of publisher revenue",
+      "value": {
+        "finding": "Four of five tracked publishers earned at least 39 percent of gaming revenue directly from consumers by Q1 2026"
+      },
+      "unit": "qualitative",
+      "status": "researched",
+      "source_name": "Newzoo via PocketGamer.biz",
+      "source_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "as_of": "2026-09-22",
+      "confidence": "medium",
+      "sample_basis": "Five tracked publishers",
+      "basis_type": "n/a",
+      "notes": "Supports the web-shop and link-out question for the digital Lorcana economy."
+    },
+    {
+      "id": "M-011",
+      "category": "market",
+      "metric": "Average annual growth by platform, 2026 to 2029",
+      "value": {
+        "pc_pct": 5.2,
+        "mobile_pct": 4.6,
+        "console_pct": 2.6
+      },
+      "unit": "percent per year",
+      "status": "researched",
+      "source_name": "Newzoo via GameDev Reports",
+      "source_url": "https://gamedevreports.substack.com/p/newzoo-the-gaming-market-in-2026-934",
+      "as_of": "2026",
+      "confidence": "medium",
+      "sample_basis": "Newzoo forecast",
+      "basis_type": "forecast",
+      "notes": null
+    },
+    {
+      "id": "M-012",
+      "category": "market",
+      "metric": "China and US share of global consumer spending 2026",
+      "value": {
+        "pct": 52
+      },
+      "unit": "percent",
+      "status": "researched",
+      "source_name": "Newzoo via God Is a Geek",
+      "source_url": "https://godisageek.com/2026/08/global-games-market-2026/",
+      "as_of": "2026-08",
+      "confidence": "medium",
+      "sample_basis": "Newzoo preliminary findings",
+      "basis_type": "forecast",
+      "notes": null
+    },
+    {
+      "id": "M-013",
+      "category": "market",
+      "metric": "Established live-service and evergreen titles, H1 2026",
+      "value": {
+        "finding": "Mixed picture: most established live-service and evergreen titles were flat or down year over year in H1 2026"
+      },
+      "unit": "qualitative",
+      "status": "researched",
+      "source_name": "Newzoo via GamesIndustry.biz and GameDev.net",
+      "source_url": "https://gamedev.net/news/newzoo-most-established-live-service-and-evergreen-titles-were-flat-or-down-year-over-year-in-h1-2026-r5639/",
+      "as_of": "2026",
+      "confidence": "medium-low",
+      "sample_basis": "Headline only was read",
+      "basis_type": "n/a",
+      "notes": "Only the headline and one summary line were captured. Read the full GamesIndustry.biz article in M1 before using."
+    },
+    {
+      "id": "M-020",
+      "category": "steam",
+      "metric": "Steam full-game gross revenue, 2023",
+      "value": {
+        "usd_bn": 9,
+        "copies_sold_m": 580,
+        "games_released": 14000
+      },
+      "unit": "USD billions, millions, count",
+      "status": "researched",
+      "source_name": "VG Insights Global PC Games Market Report 2024",
+      "source_url": "https://vginsights.com/assets/reports/VGI_Global_PC_Games_Market_Report_2024.pdf",
+      "as_of": "2024",
+      "confidence": "medium",
+      "sample_basis": "Full-game sales only, excludes in-game spend",
+      "basis_type": "gross",
+      "notes": "Excludes in-game spending, so it understates a free-to-play card game economy on Steam."
+    },
+    {
+      "id": "M-021",
+      "category": "steam",
+      "metric": "Card games on Steam: growth in number of titles",
+      "value": {
+        "headline": "Almost 50 percent per year"
+      },
+      "unit": "qualitative",
+      "status": "researched",
+      "source_name": "WN Hub benchmark article",
+      "source_url": "https://wnhub.io/news/stores-and-publishing/item-52824",
+      "as_of": "2026-11-25",
+      "confidence": "low",
+      "sample_basis": "Only the headline is visible. The full benchmark is behind a paywall and names no data source.",
+      "basis_type": "n/a",
+      "notes": "On Steam, roguelike deckbuilders have long been more economically attractive than CCGs or digital adaptations of classic card games, but no figures are visible. Treat as direction only."
+    },
+    {
+      "id": "M-022",
+      "category": "steam",
+      "metric": "Card Game share of Steam lifetime revenue within the Strategy genre",
+      "value": {
+        "card_game_pct_of_strategy": 4.12,
+        "strategy_pct_of_all_steam": 13.97
+      },
+      "unit": "percent",
+      "status": "researched",
+      "source_name": "GameDiscoverCo newsletter",
+      "source_url": "https://newsletter.gamediscover.co/p/which-genres-have-ruled-steam-a-new",
+      "as_of": "2025-06-27",
+      "confidence": "medium-low",
+      "sample_basis": "Steam lifetime revenue by genre",
+      "basis_type": "n/a",
+      "notes": "Date confirmed. The 4.12 percent is listed under Strategy, so it is read as a share of Strategy revenue. The article does not repeat the base on that line."
+    },
+    {
+      "id": "M-023",
+      "category": "steam",
+      "metric": "Steam revenue-share tiers",
+      "value": {
+        "tiers": "30 percent, then 25 percent after 10 million USD, then 20 percent at 50 million USD"
+      },
+      "unit": "percent",
+      "status": "researched",
+      "source_name": "Fortune",
+      "source_url": "https://fortune.com/2018/12/01/steam-valve-developer-revenue-agreement/",
+      "as_of": "2018-12-01",
+      "confidence": "medium",
+      "sample_basis": "Press report of the 2018 Valve change",
+      "basis_type": "n/a",
+      "notes": "Applies to revenue from 2018-10-01.",
+      "verify_before_publish": true,
+      "verify_reason": "M1: Valve pages could not be read. Not confirmed that the tiers are still current or whether lower rates apply only above each threshold."
+    },
+    {
+      "id": "M-024",
+      "category": "steam",
+      "metric": "Steam events relevant to a launch calendar",
+      "value": {
+        "events": [
+          "Steam Next Fest October 2026",
+          "Steam Next Fest June 2027",
+          "Steam Winter Sale 2026"
+        ]
+      },
+      "unit": "list",
+      "status": "researched",
+      "source_name": "Steamworks documentation (partner site)",
+      "source_url": "https://partner.steamgames.com/doc/home",
+      "as_of": "2026-12",
+      "confidence": "medium",
+      "sample_basis": "Event names listed in the Steamworks docs navigation",
+      "basis_type": "n/a",
+      "notes": "Use only if the digital game ships on Steam. That is TBA (B-210)."
+    },
+    {
+      "id": "M-025",
+      "category": "steam",
+      "metric": "Steam Web API access model",
+      "value": {
+        "public": "api.steampowered.com, free key, limited public data such as news and global achievement percentages",
+        "partner": "partner.steam-api.com, publisher key required for sales, wishlist and microtransaction reports"
+      },
+      "unit": "text",
+      "status": "researched",
+      "source_name": "Steamworks documentation and a community guide",
+      "source_url": "https://partner.steamgames.com/doc/webapi_overview",
+      "as_of": "2026-12",
+      "confidence": "medium-high",
+      "sample_basis": "Official docs plus community guide",
+      "basis_type": "n/a",
+      "notes": "Wishlist and sales data are private to the publisher account. A candidate cannot read them for Lorcana."
+    },
+    {
+      "id": "M-030",
+      "category": "vgi",
+      "metric": "Video Game Insights (VGI) data and access",
+      "value": {
+        "products": "Steam market data, genre analytics, top charts, games and publishers databases",
+        "access": "Revenue and units sold sit behind Indie or Business subscriptions; sign-in moves to Sensor Tower"
+      },
+      "unit": "text",
+      "status": "researched",
+      "source_name": "VG Insights and Sensor Tower pages",
+      "source_url": "https://vginsights.com",
+      "as_of": "2026-12",
+      "confidence": "medium",
+      "sample_basis": "Public pages and a Sensor Tower hosted VGI page",
+      "basis_type": "n/a",
+      "notes": "The page says users log in through Sensor Tower starting October 15th. The year was not captured. Treat VGI as a pending-login connector."
+    },
+    {
+      "id": "M-040",
+      "category": "lorcana",
+      "metric": "ICv2 Fall 2025 ranking",
+      "value": {
+        "hobby": 3,
+        "mass": 5,
+        "overall": 3
+      },
+      "unit": "rank",
+      "status": "researched",
+      "source_name": "ICv2 white paper (SlideShare)",
+      "source_url": "https://www.slideshare.net/slideshow/icv2-hobby-games-white-paper-2026-gama-expo-2026/286419722",
+      "as_of": "2026",
+      "confidence": "medium-high",
+      "sample_basis": "ICv2 channel surveys",
+      "basis_type": "n/a",
+      "notes": "Conflicts with a community TCGplayer-based ranking of 6th for Q3 and Q4 2025 (josephwriteranderson.com). Likely different channels. Show both."
+    },
+    {
+      "id": "M-041",
+      "category": "lorcana",
+      "metric": "ICv2 estimate of 2025 hobby games market",
+      "value": {
+        "usd_bn": 3.66,
+        "yoy_pct": 40,
+        "tcg_share_note": "about two thirds of dollars"
+      },
+      "unit": "USD billions",
+      "status": "researched",
+      "source_name": "ICv2",
+      "source_url": "https://icv2.com/articles/markets/view/62035/big-growth-hobby-games-2025",
+      "as_of": "2026",
+      "confidence": "medium-high",
+      "sample_basis": "ICv2 estimate",
+      "basis_type": "estimate",
+      "notes": null
+    },
+    {
+      "id": "M-042",
+      "category": "lorcana",
+      "metric": "Ravensburger Group revenue 2025",
+      "value": {
+        "eur_m": 744,
+        "yoy_pct": -5.9,
+        "us_canada_growth_pct": 11,
+        "employees": 2515
+      },
+      "unit": "EUR millions",
+      "status": "researched",
+      "source_name": "Ravensburger AG press release",
+      "source_url": "https://www.presseportal.de/pm/62428/6204592",
+      "as_of": "2026-01-27",
+      "confidence": "high",
+      "sample_basis": "Company press release",
+      "basis_type": "official",
+      "notes": null
+    },
+    {
+      "id": "M-043",
+      "category": "lorcana",
+      "metric": "Lorcana cards sold (physical)",
+      "value": {
+        "cards_billion": 2.8,
+        "sets": 13
+      },
+      "unit": "billions",
+      "status": "researched",
+      "source_name": "Tabletop Sentinel reporting Ravensburger statement at D23 2026",
+      "source_url": "https://www.tabletopsentinel.com/news/fantasy/2-8-billion-cards-sold-and-a-lot-more-planned-for-disney-lorcana-tcg-15082026",
+      "as_of": "2026-08-15",
+      "confidence": "medium-high",
+      "sample_basis": "Company statement, trade report",
+      "basis_type": "official",
+      "notes": null
+    }
+  ]
+}

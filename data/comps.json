@@ -1,0 +1,164 @@
+{
+  "generated": "2026-12-04",
+  "note": "Sensor Tower usually reports gross spending and AppMagic often reports net. Never mix them in one chart without the basis_type label.",
+  "records": [
+    {
+      "id": "C-001",
+      "name": "Pokemon TCG Pocket",
+      "launch": "2024-10-30",
+      "platforms": "Mobile",
+      "model": "Free to play, gacha-style packs, premium pass, no ads",
+      "scale": {
+        "downloads": "150M+ (official, Oct 2025); 100M per Sensor Tower (Feb 2026)",
+        "net_revenue_lifetime_usd_m": 975.2,
+        "year1_net_usd_m": 741.4,
+        "year2_net_usd_m": 233.7
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://www.pocketgamer.biz/pokmon-trading-card-game-pocket-celebrates-second-anniversary/",
+      "as_of": "2026-11-02",
+      "confidence": "medium",
+      "basis_type": "net",
+      "lesson": "Collection-first, simple play, huge IP pull, steep year-two decay (about -68 percent)",
+      "notes": "A 2025 calendar-year gross of about 0.99 billion USD (Sensor Tower) conflicts with net figures of 647 to 669 million USD from lower-confidence social posts. Gross and net are not comparable."
+    },
+    {
+      "id": "C-002",
+      "name": "Magic: The Gathering Arena",
+      "launch": "2019-09-26",
+      "platforms": "PC, later mobile",
+      "model": "Free to play, packs, gems, mastery pass",
+      "scale": {
+        "registered_users": "17M+ (Hasbro)",
+        "revenue_note": "Hasbro Q1 2026 call described it as a small share of Magic revenue"
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://finance.yahoo.com/quote/HAS/earnings/HAS-Q1-2026-earnings_call-554345.html",
+      "as_of": "2026",
+      "confidence": "medium",
+      "basis_type": "official",
+      "lesson": "Standard-only design limited its share, per Hasbro CEO",
+      "notes": null
+    },
+    {
+      "id": "C-003",
+      "name": "Hearthstone",
+      "launch": "2014-03",
+      "platforms": "PC, later mobile",
+      "model": "Free to play, packs, battle pass",
+      "scale": {
+        "mobile_lifetime_gross_usd_bn": 1.33,
+        "mobile_iap_2025_usd_m": 59.6
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://mobilegamer.biz/microsofts-1-7bn-mobile-game-empire-what-works-what-doesnt-and-whats-next/",
+      "as_of": "2026-03",
+      "confidence": "medium",
+      "basis_type": "gross",
+      "lesson": "Long tail but declining; PC revenue is not tracked",
+      "notes": null
+    },
+    {
+      "id": "C-004",
+      "name": "Marvel Snap",
+      "launch": "2022-10-18",
+      "platforms": "Mobile, PC",
+      "model": "Free to play, season pass, cosmetics",
+      "scale": {
+        "lifetime_gross_usd_m_by_2024_10": 276.5,
+        "net_mobile_iap_2023_usd_m": 99,
+        "net_mobile_iap_2024_usd_m": 60,
+        "net_mobile_iap_2025_usd_m": 26
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://gamerant.com/marvel-snap-future-second-dinner/",
+      "as_of": "2025",
+      "confidence": "medium-low",
+      "basis_type": "net",
+      "lesson": "Fast games and a strong creator launch, then monetization backlash and a publisher disruption (US outage January 2025)",
+      "notes": "The 2023 to 2025 net figures come from AppMagic data compiled by secondary aggregators and exclude PC and ad revenue."
+    },
+    {
+      "id": "C-005",
+      "name": "Yu-Gi-Oh! Master Duel",
+      "launch": "2022-01-19",
+      "platforms": "Console, PC, mobile",
+      "model": "Free to play, gems, packs",
+      "scale": {
+        "downloads": "80M (Konami, 2025-03-28); about 100M (press, Aug 2026)"
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://www.konami.com/games/eu/en/topics/18610/",
+      "as_of": "2025-03-28",
+      "confidence": "medium",
+      "basis_type": "official",
+      "lesson": "Cross-platform launch drives scale",
+      "notes": null
+    },
+    {
+      "id": "C-006",
+      "name": "Legends of Runeterra",
+      "launch": "2020-04-29",
+      "platforms": "PC, mobile",
+      "model": "Generous free to play",
+      "scale": {
+        "finding": "Riot said in January 2024 that it cost significantly more to develop and support than it generated"
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://mein-mmo.de/en/legends-of-runeterra-the-lol-card-game-was-too-generous-never-made-money,1086801/",
+      "as_of": "2024-01",
+      "confidence": "medium",
+      "basis_type": "official",
+      "lesson": "Generosity without revenue is not sustainable; PvE kept 70 to 80 percent of players",
+      "notes": null
+    },
+    {
+      "id": "C-007",
+      "name": "Pokemon TCG Live",
+      "launch": "2023-06-08",
+      "platforms": "Mobile, PC, Mac",
+      "model": "Free to play with physical code cards",
+      "scale": {
+        "finding": "No measurable US Android revenue in a Sensor Tower snapshot (July 2025)"
+      },
+      "status": "researched",
+      "source_name": "See source_url",
+      "source_url": "https://sensortower.com/blog/2025-q2-android-top-5-card%20battler-units-us-6041466a241bc16eb8e60969",
+      "as_of": "2025-07",
+      "confidence": "medium-low",
+      "basis_type": "estimate",
+      "lesson": "Code redemption builds a bridge to paper but not revenue",
+      "notes": null
+    },
+    {
+      "id": "C-008",
+      "name": "Digimon Alysion",
+      "launch": "2026-11-25",
+      "platforms": "Mobile",
+      "model": "Free to play with in-app purchases",
+      "scale": {},
+      "status": "researched",
+      "source_name": "Official Digimon Alysion release notice",
+      "source_url": "https://digimon-alysion.com/en/news/011.php",
+      "as_of": "2026-11-25",
+      "confidence": "high",
+      "basis_type": "n/a",
+      "lesson": "Too new to judge. No scale or revenue figures recorded.",
+      "notes": null
+    },
+    {
+      "id": "C-099",
+      "name": "Star Wars Unlimited and One Piece Card Game digital efforts",
+      "status": "TBA",
+      "value": null,
+      "as_of": "2026-12-04",
+      "notes": "M1: no official digital version found for either, based on a search and their Wikipedia pages. This is not proof that none is planned. Digimon moved to C-008."
+    }
+  ]
+}

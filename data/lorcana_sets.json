@@ -1,0 +1,82 @@
+{
+  "generated": "2026-12-04",
+  "note": "Use these dates for the physical set cadence layer of the live-ops calendar. The digital calendar layer is separate and assumed.",
+  "records": [
+    {
+      "set": 11,
+      "name": "Winterspell",
+      "prerelease": "2026-02-13",
+      "wide": "2026-02-20",
+      "status": "researched",
+      "source_url": "https://disney.fandom.com/wiki/Disney_Lorcana",
+      "as_of": "2026",
+      "confidence": "medium",
+      "notes": "Community wiki; Disney Parks Blog gives the same dates."
+    },
+    {
+      "set": 12,
+      "name": "Wilds Unknown",
+      "prerelease": "2026-05-08",
+      "wide": "2026-05-15",
+      "status": "researched",
+      "source_url": "https://www.disneylorcana.com/en-US/news/2026/04/wilds-unknown-press-release",
+      "as_of": "2026-04-14",
+      "confidence": "high",
+      "notes": "First Pixar characters."
+    },
+    {
+      "set": 13,
+      "name": "Attack of the Vine!",
+      "prerelease": "2026-07-17",
+      "wide": "2026-07-24",
+      "status": "researched",
+      "source_url": "https://disneylorcana.com/en/product/attack-of-the-vine/",
+      "as_of": "2026-12-04",
+      "confidence": "high",
+      "notes": "Dates confirmed on the official product page. An earlier press listing that gave October 2026 dates to this set was wrong: those are Hyperia City."
+    },
+    {
+      "set": 14,
+      "name": "Hyperia City",
+      "prerelease": "2026-10-16",
+      "wide": "2026-10-23",
+      "status": "researched",
+      "source_url": "https://disneylorcana.com/en/news/2026/09/disney-lorcana-trading-card-game-heads-to-hyperia-city/",
+      "as_of": "2026-09-22",
+      "confidence": "high",
+      "notes": "Dates confirmed by the official press release."
+    },
+    {
+      "set": 15,
+      "name": "Into the Inkdark",
+      "prerelease": "2027-02-05",
+      "wide": "2027-02-12",
+      "status": "researched",
+      "source_url": "https://disneylorcana.com/en/product/into-the-inkdark/",
+      "as_of": "2026-12-04",
+      "confidence": "high",
+      "notes": "Debuts Collector Boosters. Prerelease 2027-02-05, wide release 2027-02-12, per the official product page."
+    },
+    {
+      "set": 16,
+      "name": "Cosmic Quest",
+      "prerelease": null,
+      "wide": "Spring or Q2 2027",
+      "status": "researched",
+      "source_url": "https://collectorstation.com/disney-lorcana-schedule-for-upcoming-sets-and-reprints",
+      "as_of": "2026",
+      "confidence": "medium-low",
+      "notes": "Official wording is Spring 2027; distributors say Q2."
+    },
+    {
+      "set": 17,
+      "name": "Untitled",
+      "prerelease": null,
+      "wide": null,
+      "status": "TBA",
+      "value": null,
+      "as_of": "2026-12-04",
+      "notes": "Q3 2027 appears only on a community wiki. Unverified."
+    }
+  ]
+}

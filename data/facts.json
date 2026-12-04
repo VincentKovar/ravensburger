@@ -1,0 +1,252 @@
+{
+  "schema": "provenance.schema.json",
+  "generated": "2026-12-04",
+  "records": [
+    {
+      "id": "F-001",
+      "topic": "digital game",
+      "fact": "Ravensburger announced a digital version of Disney Lorcana TCG for desktop and mobile at D23 on 2026-08-14, saying it is in the works.",
+      "status": "researched",
+      "source_name": "disneylorcana.com",
+      "source_url": "https://www.disneylorcana.com/en-US/news/2026/08/d23-announcements",
+      "as_of": "2026-08-15",
+      "confidence": "high",
+      "notes": null
+    },
+    {
+      "id": "F-002",
+      "topic": "digital game",
+      "fact": "Dev Blog #1 (2026-11-20, Executive Producer Kyle Brink): same rules and cards, goal to ultimately include every card, cross-play with one account between mobile and PC, practice matches, ranked matchmaking, attention to privacy and safety.",
+      "status": "researched",
+      "source_name": "Dev Blog #1 as summarized by lorcana.gg and Shonen TCG",
+      "source_url": "https://lorcana.gg/disney-lorcana-digital-game-dev-blog-1",
+      "as_of": "2026-11-20",
+      "confidence": "medium-high",
+      "notes": "Read the primary dev blog on disneylorcana.com when available."
+    },
+    {
+      "id": "F-003",
+      "topic": "digital game",
+      "fact": "Fans can sign up at DisneyLorcana.com/digital to be alerted when public testing begins.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.disneylorcana.com/en-US/news/2026/08/d23-announcements",
+      "as_of": "2026-08-15",
+      "confidence": "high",
+      "notes": null
+    },
+    {
+      "id": "F-004",
+      "topic": "digital game",
+      "fact": "Press such as Bleeding Cool wrote the game would arrive in 2027, but no official Ravensburger source confirms a window.",
+      "status": "assumed",
+      "source_name": null,
+      "source_url": "https://bleedingcool.com/games/disney-lorcana-announces-new-digital-game-during-d23-2026/",
+      "as_of": "2026-08",
+      "confidence": "low",
+      "notes": "Speculation. Treat as assumed in the UI.",
+      "method": "Press speculation, not an official statement."
+    },
+    {
+      "id": "F-010",
+      "topic": "ravensburger",
+      "fact": "Ravensburger Group 2025 revenue was 744 million euros, down 5.9 percent; the US and Canada grew 11 percent; Lorcana sales normalized after an extremely successful launch phase.",
+      "status": "researched",
+      "source_name": "Ravensburger AG press release",
+      "source_url": "https://www.presseportal.de/pm/62428/6204592",
+      "as_of": "2026-01-27",
+      "confidence": "high",
+      "notes": null
+    },
+    {
+      "id": "F-011",
+      "topic": "ravensburger",
+      "fact": "Ravensburger is family owned since 1883, headquartered in Ravensburg, Germany.",
+      "status": "researched",
+      "source_name": "Wikipedia (community edited)",
+      "source_url": "https://en.wikipedia.org/wiki/Ravensburger",
+      "as_of": "2026",
+      "confidence": "medium",
+      "notes": null
+    },
+    {
+      "id": "F-012",
+      "topic": "ravensburger",
+      "fact": "CEO Clemens Maier said in January 2026 that people increasingly seek community and that Ravensburger is expanding events and tournaments.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.presseportal.de/pm/62428/6204592",
+      "as_of": "2026-01-27",
+      "confidence": "high",
+      "notes": null
+    },
+    {
+      "id": "F-013",
+      "topic": "ravensburger",
+      "fact": "Ravensburger is an official licensee of Disney and also makes Disney Villainous.",
+      "status": "researched",
+      "source_name": "disneylorcana.com footer",
+      "source_url": "https://www.disneylorcana.com",
+      "as_of": "2026",
+      "confidence": "medium",
+      "notes": null
+    },
+    {
+      "id": "F-014",
+      "topic": "ravensburger",
+      "fact": "Ravensburger North America is hiring a Seattle-based Digital Game Marketing Manager for the Lorcana digital game, among other 2026 Lorcana roles.",
+      "status": "researched",
+      "source_name": "Glassdoor listing",
+      "source_url": "https://www.glassdoor.com/job-listing/jv?jl=1010321556884",
+      "as_of": "2026",
+      "confidence": "medium",
+      "notes": "Reporting line is an inference from a LinkedIn post."
+    },
+    {
+      "id": "F-020",
+      "topic": "lorcana",
+      "fact": "The First Chapter reached hobby stores on 2023-08-18 and mass retail on 2023-09-01. The game is rated 8+.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://en.wikipedia.org/wiki/Disney_Lorcana",
+      "as_of": "2026",
+      "confidence": "medium-high",
+      "notes": null
+    },
+    {
+      "id": "F-021",
+      "topic": "lorcana",
+      "fact": "Ravensburger releases about four main sets per year; sets are planned through 2029 and beyond.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.tabletopsentinel.com/news/fantasy/2-8-billion-cards-sold-and-a-lot-more-planned-for-disney-lorcana-tcg-15082026",
+      "as_of": "2026-08-15",
+      "confidence": "medium-high",
+      "notes": null
+    },
+    {
+      "id": "F-022",
+      "topic": "lorcana",
+      "fact": "Collector Boosters debut with Set 15 Into the Inkdark, with 12 premium foils per pack and a new Illustrious rarity.",
+      "status": "researched",
+      "source_name": "Lorcana Player (community)",
+      "source_url": "https://lorcanaplayer.com/lorcana-d23-2026-new-rarity-collector-boosters-challenge-season/",
+      "as_of": "2026",
+      "confidence": "medium",
+      "notes": null
+    },
+    {
+      "id": "F-023",
+      "topic": "lorcana",
+      "fact": "First World Championship was held at Walt Disney World on 2025-06-28 and 2025-06-29.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://bleedingcool.com/games/disney-lorcana-tcg-crowns-first-world-champion/",
+      "as_of": "2025-06",
+      "confidence": "medium-high",
+      "notes": null
+    },
+    {
+      "id": "F-030",
+      "topic": "lorcana legal",
+      "fact": "Upper Deck v. Ravensburger: on 2025-10-03 the court granted summary judgment to Ravensburger; a remaining claim against designer Ryan Miller ended in a 39,000 USD agreed judgment.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://icv2.com/articles/news/view/60886/upper-deck-settles-claim-against-disney-lorcana-designer",
+      "as_of": "2025-10-28",
+      "confidence": "medium-high",
+      "notes": null
+    },
+    {
+      "id": "F-031",
+      "topic": "lorcana legal",
+      "fact": "Upper Deck filed a related suit in the Netherlands; status unknown.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://icv2.com/articles/news/view/60907/upper-deck-plans-continue-disney-lorcana-suit",
+      "as_of": "2025",
+      "confidence": "low",
+      "notes": null
+    },
+    {
+      "id": "F-032",
+      "topic": "fan digital tools",
+      "fact": "Pixelborn, a fan-made online Lorcana client, shut down on 2024-06-16 after Disney representatives asked its creator not to copy cards or suggest an affiliation with Disney. It reported more than 6.5 million games played.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.dexerto.com/gaming/pixelborn-shutdown-divides-disney-lorcana-players-2755572/",
+      "as_of": "2024-06",
+      "confidence": "medium-high",
+      "notes": "Direct lesson for this project: never host card art or imply affiliation."
+    },
+    {
+      "id": "F-040",
+      "topic": "compliance",
+      "fact": "The amended COPPA Rule became enforceable on 2026-04-22.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.mondaq.com/unitedstates/privacy-protection/1771468/enforcement-begins-soon-for-significant-coppa-rule-amendments",
+      "as_of": "2026",
+      "confidence": "medium-high",
+      "notes": null
+    },
+    {
+      "id": "F-050",
+      "topic": "platform",
+      "fact": "Epic Games Store fee is 12 percent.",
+      "status": "assumed",
+      "source_name": null,
+      "source_url": null,
+      "as_of": "2026",
+      "confidence": "low",
+      "notes": "General knowledge in the research report. Verify on Epic documentation.",
+      "method": "Taken from general knowledge in the research report; no source captured."
+    },
+    {
+      "id": "F-060",
+      "topic": "platform fees",
+      "fact": "Google announced new Play fees on 2026-03-04. Standard rates are 10 percent on the first 1 million USD a year, then 20 percent on in-app purchases from new installs and 25 percent from existing installs. Google Play Billing adds 5 percent. This applies from 2026-06-30 in the US, UK and EEA.",
+      "status": "researched",
+      "source_name": "Google Play Console Help",
+      "source_url": "https://support.google.com/googleplay/android-developer/answer/16954621",
+      "as_of": "2026-12-04",
+      "confidence": "high",
+      "notes": "Program members have lower rates (15 percent new installs, 20 percent existing). Subscriptions are 10 percent plus billing where it applies."
+    },
+    {
+      "id": "F-061",
+      "topic": "platform fees",
+      "fact": "Apple petitioned the Supreme Court on 2026-05-21 on link-out commissions; the rate remains contested.",
+      "status": "researched",
+      "source_name": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+      "as_of": "2026-09",
+      "confidence": "medium",
+      "notes": null
+    },
+    {
+      "id": "F-062",
+      "topic": "platform fees",
+      "fact": "The European Commission fined Apple 500 million euros under the Digital Markets Act anti-steering rules on 2025-04-23.",
+      "status": "assumed",
+      "source_name": null,
+      "source_url": null,
+      "as_of": "2025-04-23",
+      "confidence": "low",
+      "notes": "From general knowledge in the research report. Verify.",
+      "method": "Taken from general knowledge in the research report; no source captured."
+    },
+    {
+      "id": "F-101",
+      "topic": "digital game",
+      "fact": "Release date, test date, title, studio, business model, pricing, paper-to-digital link, launch markets and consoles",
+      "status": "TBA",
+      "value": null,
+      "source_name": null,
+      "source_url": null,
+      "as_of": "2026-12-04",
+      "confidence": "n/a",
+      "notes": "All unannounced as of 2026-12-04. Mirror this list in the UI as TBA cards."
+    }
+  ]
+}

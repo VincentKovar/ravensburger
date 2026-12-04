@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lorcana Digital Marketing: Day-One Command Center</title>
+<style>
+:root{
+  --blue:#0B2E8F;--navy:#071B55;--yellow:#FFD400;--cream:#FFF9E0;--bg:#F4F6FC;--card:#fff;
+  --ink:#14203F;--mute:#5B6786;--line:#DCE2F0;
+  --amber:#E39A00;--amethyst:#7A4CC2;--emerald:#139A6A;--ruby:#D32749;--sapphire:#2F78E0;--steel:#6F7F92;
+  --good:#0F8A5F;--warn:#B77900;--bad:#C4213F;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:15px}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+button{font:inherit;cursor:pointer}
+header.top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:18px 28px 0;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;background:var(--yellow);opacity:.14;transform:rotate(25deg);border-radius:38px}
+.brandrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;position:relative;z-index:1}
+.brand{display:flex;gap:14px;align-items:center}
+.mark{width:46px;height:46px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;flex:none}
+.mark svg{width:28px;height:28px}
+.brand h1{font-size:21px;letter-spacing:.2px}
+.brand small{display:block;color:#C9D4FF;font-size:12.5px;margin-top:3px}
+.phase{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.phase button{border:0;background:transparent;color:#DCE5FF;padding:8px 16px;border-radius:999px;font-weight:600;font-size:13.5px}
+.phase button.on{background:var(--yellow);color:var(--navy)}
+.disc{position:relative;z-index:1;margin:14px 0 0;background:rgba(255,212,0,.16);border:1px solid rgba(255,212,0,.5);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#FFF3B0}
+nav.tabs{display:flex;gap:2px;margin-top:14px;overflow-x:auto;position:relative;z-index:1}
+nav.tabs button{border:0;background:transparent;color:#C9D4FF;padding:11px 15px;font-weight:600;font-size:13.5px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.tabs button.on{background:var(--bg);color:var(--blue)}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g12{grid-template-columns:1.25fr 1fr}
+@media(max-width:1000px){.g2,.g3,.g5,.g12{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(11,46,143,.04)}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.lead{font-size:13px;color:var(--mute);margin:0 0 14px}
+.hero{background:var(--cream);border:1px solid #F1E08A;border-radius:16px;padding:18px 20px;margin-bottom:16px;display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hero h2{font-size:20px;color:var(--navy)}
+.hero p{margin:6px 0 0;max-width:720px;color:#4B4520}
+.qlist{margin:0;padding-left:18px;font-size:13.5px;color:#3E3A18;max-width:430px}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EAF0FF;color:var(--blue);border:1px solid #CFDAFB}
+.chip.y{background:#FFF3B0;color:#6A5300;border-color:#F1DB6B}
+.chip.good{background:#E2F6EE;color:var(--good);border-color:#B8E5D2}
+.chip.warn{background:#FFF1D6;color:var(--warn);border-color:#F3D69A}
+.chip.bad{background:#FDE4E9;color:var(--bad);border-color:#F5B9C5}
+.pill{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.pill.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.loop{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.stage{flex:1 1 120px;min-width:112px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;text-align:left;position:relative}
+.stage b{display:block;font-size:14px;color:var(--navy)}
+.stage span{font-size:12px;color:var(--mute)}
+.stage:after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blue);z-index:2}
+.stage:last-child:after{content:"↺";right:-6px;font-size:16px}
+.stage.on{border-color:var(--blue);background:#EEF3FF;box-shadow:0 4px 14px rgba(11,46,143,.14)}
+.fn{border:2px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.fn:hover{transform:translateY(-2px);border-color:var(--blue)}
+.fn.on{border-color:var(--blue);background:#F2F6FF}
+.fn .num{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.fn h4{font-size:14.5px;color:var(--navy)}
+.fn p{margin:0;font-size:12.5px;color:var(--mute)}
+.detail{margin-top:14px;border-left:5px solid var(--yellow);background:#fff;border-radius:12px;border:1px solid var(--line);border-left-width:5px;padding:14px 16px}
+.detail h4{font-size:15px;margin-bottom:6px}
+.detail ul{margin:6px 0 0 18px;padding:0;font-size:13.5px}
+.detail .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.detail .cols{grid-template-columns:1fr}}
+.hbar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.hbar .t{height:14px;background:#EDF1FA;border-radius:999px;overflow:hidden}
+.hbar .t i{display:block;height:100%;border-radius:999px;background:var(--blue);transition:width .5s ease}
+.hbar b{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;cursor:default}
+th.s{cursor:pointer}
+th.s:hover{color:var(--blue)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kpi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;transition:.15s}
+.kpi:hover{border-color:var(--blue);transform:translateY(-2px)}
+.kpi.on{border-color:var(--blue);background:#F2F6FF}
+.kpi .h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kpi .nm{font-weight:800;color:var(--navy);font-size:13.5px}
+.kpi .v{font-size:25px;font-weight:800;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.kpi .tg{font-size:11.5px;color:var(--mute)}
+.kpi svg{display:block;width:100%;height:30px;margin-top:4px}
+.sl{display:grid;grid-template-columns:1fr 70px;gap:4px 10px;align-items:center;margin:9px 0}
+.sl label{font-size:13px;font-weight:600}
+.sl output{text-align:right;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;font-size:13px}
+.sl input[type=range]{grid-column:1/3;width:100%;accent-color:var(--blue)}
+.sl small{grid-column:1/3;color:var(--mute);font-size:11.5px;margin-top:-4px}
+.out{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.o{background:#F6F8FD;border:1px solid var(--line);border-radius:12px;padding:10px}
+.o small{display:block;color:var(--mute);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.o b{font-size:21px;font-variant-numeric:tabular-nums}
+.o.hl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.o.hl small{color:#C9D4FF}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:6px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text.ax{font-size:11px;fill:#5B6786}
+svg line.grid{stroke:#E5EAF5;stroke-width:1}
+svg line.cross{stroke:#0B2E8F;stroke-width:1;stroke-dasharray:3 3}
+.chartbox{position:relative;width:100%}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;max-width:260px}
+#tip b{color:var(--yellow)}
+.funnel .fs{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.funnel .bar{height:26px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--sapphire));color:#fff;display:flex;align-items:center;padding:0 8px;font-weight:700;font-size:12px;min-width:34px;transition:width .4s}
+.heat td{text-align:center;font-weight:700;font-size:12.5px;border:2px solid #fff}
+.cal{display:grid;grid-template-columns:130px repeat(12,minmax(64px,1fr));gap:4px;overflow-x:auto;min-width:900px}
+.cal .mh{font-size:11.5px;font-weight:800;text-align:center;color:var(--mute);padding:4px 0}
+.cal .ln{font-size:12.5px;font-weight:800;color:var(--navy);display:flex;align-items:center}
+.cal .cell{min-height:44px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px;display:flex;flex-direction:column;gap:2px}
+.cal .ev{border:0;border-radius:6px;padding:3px 5px;font-size:11px;font-weight:700;color:#fff;text-align:left;line-height:1.15}
+.cal .ev.on{outline:3px solid var(--yellow)}
+.calwrap{overflow-x:auto}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--blue);flex:none}
+.check.done span{text-decoration:line-through;color:var(--mute)}
+.check small{display:block;color:var(--mute);font-size:12px}
+.ring{width:96px;height:96px;flex:none}
+select,input[type=text],textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:62px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px}
+.btn.alt{background:var(--yellow);color:var(--navy)}
+.btn:hover{filter:brightness(1.08)}
+.note{font-size:12px;color:var(--mute);background:#F6F8FD;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:10px}
+.warnbox{background:#FFF7E0;border:1px solid #F1DB6B;border-radius:12px;padding:10px 12px;font-size:13px;color:#5B4A00;margin:10px 0}
+.ringmap text{font-size:11px;font-weight:700}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:12px}
+@media print{header nav,.phase{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandrow">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.4-.6z" fill="#0B2E8F"/></svg></div>
+      <div>
+        <h1>Lorcana Digital Marketing: Day-One Command Center</h1>
+        <small>Marketing role at Ravensburger North America · launch and live-service playbook</small>
+      </div>
+    </div>
+    <div class="phase" role="group" aria-label="Game phase">
+      <button id="ph-launch" class="on">Launch phase</button>
+      <button id="ph-live">Live-service phase</button>
+    </div>
+  </div>
+  <div class="disc"><b>Read this first:</b> every number here is an <b>illustrative model</b> to help you learn the job. None of it is Ravensburger or Disney data. Move the sliders, swap in real figures on day one, and keep what teaches you something.</div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main>
+<!-- MISSION -->
+<section class="tab" id="tab-mission">
+  <div class="hero">
+    <div>
+      <h2>Your job on one page</h2>
+      <p>You own how players discover, join, stay with, and spend in the Disney Lorcana digital game, from launch through live-service. Everything below maps straight to the five responsibilities in the job description. Click a stage or a function to see what it means in practice.</p>
+    </div>
+    <div>
+      <b style="font-size:13px;color:#3E3A18">Five questions to ask in week one</b>
+      <ol class="qlist">
+        <li>What are the launch date, platforms, and monetization model today?</li>
+        <li>Which attribution and analytics stack is live (MMP, product analytics)?</li>
+        <li>Who owns the physical TCG audience data, and how may we use it?</li>
+        <li>What budget is approved, by quarter and by region?</li>
+        <li>Which KPIs has leadership already promised?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>The player lifecycle loop</h3>
+    <p class="sub">Click a stage. Each one has its own metrics, its own plays, and its own owner.</p>
+    <div class="loop" id="loop"></div>
+    <div class="detail" id="stageDetail"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>The five functions of the role</h3>
+    <p class="sub">Pulled from the job description. Click one for the day-one move.</p>
+    <div class="grid g5" id="fns"></div>
+    <div class="detail" id="fnDetail"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Where your time goes</h3>
+      <p class="sub">Share of effort by function in the selected phase. Flip the phase switch at the top to see it shift.</p>
+      <div id="timebars"></div>
+    </div>
+    <div class="card">
+      <h3>Audience segments to size up</h3>
+      <p class="sub">Hypotheses to validate with research. Priority = (size × fit) ÷ cost to reach.</p>
+      <table id="segtbl"></table>
+      <div class="note">Scores are 1 to 5 judgment calls, not research. Replace them with real panel and CRM data.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOREBOARD -->
+<section class="tab" id="tab-score">
+  <p class="lead">Your measurement plan on a single screen. Tiles update with the phase switch. Click any tile for the formula, why it matters, and the levers you can pull.</p>
+  <div class="row" id="catfilters" style="margin-bottom:12px"></div>
+  <div class="grid g12">
+    <div class="kpis" id="kpis"></div>
+    <div class="card" id="kpiDetail" style="align-self:start;position:sticky;top:10px"></div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section class="tab" id="tab-funnel">
+  <p class="lead">Acquisition is arithmetic before it is creative. Adjust the rates and watch CPI and CAC move. This is how you spot where a campaign leaks.</p>
+  <div class="grid g12">
+    <div class="card funnel">
+      <h3>Paid acquisition funnel</h3>
+      <p class="sub">Starting from one million impressions.</p>
+      <div id="funnelBars"></div>
+      <div class="out" id="funnelOut" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h3>Funnel levers</h3>
+      <div id="funnelSliders"></div>
+      <div class="note">Rule of thumb: CPI falls when CTR or store conversion rises. CAC (cost per paying user) falls when anything downstream improves, which is why onboarding is a marketing problem too.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RETENTION -->
+<section class="tab" id="tab-ret">
+  <p class="lead">Retention is the multiplier on every acquisition dollar. Compare your curve to a healthy target and see how live events move the needle.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Retention curve (day 1 to day 30)</h3>
+      <p class="sub">Drag the anchors. The dashed line is a healthy target curve.</p>
+      <div class="chartbox" id="retChart"></div>
+      <div class="legend" id="retLegend"></div>
+      <div id="retSliders"></div>
+    </div>
+    <div class="card">
+      <h3>DAU and MAU over 12 weeks</h3>
+      <p class="sub">Yellow bands mark content drops. Notice the lift, then the decay.</p>
+      <div class="chartbox" id="dauChart"></div>
+      <div class="out" id="dauOut" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Weekly cohort retention heatmap</h3>
+    <p class="sub">Each row is a week of new players. The row that includes a set release tends to retain better. Hover a cell for the figure.</p>
+    <div style="overflow-x:auto"><table class="heat" id="heat"></table></div>
+  </div>
+</section>
+
+<!-- SIM -->
+<section class="tab" id="tab-sim">
+  <p class="lead">A 12-month revenue and payback simulator. It ties together CPI, retention, ARPU, ARPPU, LTV, CAC, ROAS and IBEV so you can see how one lever moves everything.</p>
+  <div class="grid g12">
+    <div class="card">
+      <h3>Scenario inputs</h3>
+      <div id="simSliders"></div>
+      <div class="row" style="margin-top:8px"><button class="btn alt" id="simReset">Reset to phase preset</button></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Results</h3>
+        <div class="out" id="simOut"></div>
+        <div class="note" id="simNote"></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Cumulative net revenue vs spend</h3>
+        <p class="sub">Net of 30% platform fees. Where the lines cross is your program-level break-even.</p>
+        <div class="chartbox" id="simChart"></div>
+      </div>
+      <div class="card">
+        <h3>MAU by month</h3>
+        <div class="chartbox" id="simChart2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IBEV -->
+<section class="tab" id="tab-ibev">
+  <div class="hero">
+    <div>
+      <h2>IBEV: Iterative Break-Even Volume</h2>
+      <p>The sales a campaign must generate before it has paid for itself. A $10,000 acquisition video needs $10,000 of sales to break even on a gross basis. Each campaign is one iteration, so you can watch the ladder and see whether rounds are getting cheaper to win.</p>
+    </div>
+    <div class="note" style="max-width:380px;margin:0"><b>The one-line formula</b><br>IBEV = campaign cost ÷ margin on each sales dollar.<br>Gross basis: margin = 100%. After 30% platform fees: margin = 70%.</div>
+  </div>
+  <div class="grid g12">
+    <div class="card">
+      <h3>Campaign inputs</h3>
+      <p class="sub">Choose how strictly you count a dollar of sales.</p>
+      <div class="row" id="ibBasis" style="margin-bottom:8px"></div>
+      <div id="ibSliders"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>What break-even requires</h3>
+        <div class="out" id="ibOut"></div>
+        <div class="note" id="ibEx"></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Progress to break-even</h3>
+        <div id="ibProg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>When does the campaign cross the line?</h3>
+    <p class="sub">Forecast of cumulative attributed sales over eight weeks, front-loaded the way most campaigns behave, against the IBEV line.</p>
+    <div class="chartbox" id="ibChart"></div>
+    <div class="legend" id="ibLegend"></div>
+    <div class="note" id="ibWeek"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>The iteration ladder</h3>
+    <p class="sub">Enter each round's cost and attributed sales. Each round should clear its own IBEV, and the learning from one round should lower the cost or raise the yield of the next.</p>
+    <div style="overflow-x:auto"><table id="ibLadder"></table></div>
+    <div class="row" style="margin-top:12px;align-items:center"><label for="ibNext" style="font-weight:700">Next round cost</label><input type="number" id="ibNext" min="0" step="500" style="width:110px"><span id="ibNextOut" style="font-size:13.5px"></span></div>
+  </div>
+</section>
+
+<!-- MIX -->
+<section class="tab" id="tab-mix">
+  <p class="lead">Seven channel families from the job description. Set the budget and the mix, and the planner applies diminishing returns so the last dollar always costs more than the first.</p>
+  <div class="grid g12">
+    <div class="card">
+      <h3>Mix planner</h3>
+      <div class="sl"><label for="budget">Monthly budget</label><output id="budgetO"></output><input type="range" id="budget" min="200000" max="3000000" step="50000"></div>
+      <div id="mixSliders"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="mixPhase">Load suggested mix for this phase</button>
+        <button class="btn alt" id="mixToSim">Send blended CPI to simulator</button>
+      </div>
+      <div class="note">Channel CPIs and quality multipliers are placeholders. Replace them with your own attribution data as soon as you have it.</div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Spend share</h3>
+        <div class="row" style="align-items:center;gap:20px"><div id="donut" style="width:210px"></div><div id="donutLegend" style="flex:1;min-width:180px"></div></div>
+      </div>
+      <div class="card">
+        <h3>Channel results</h3>
+        <div style="overflow-x:auto"><table id="mixTbl"></table></div>
+        <div class="out" id="mixOut" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Budget pacing check</h3>
+    <p class="sub">Are you spending at the speed the month is moving?</p>
+    <div class="grid g3">
+      <div class="sl"><label for="dayEl">Day of month</label><output id="dayElO"></output><input type="range" id="dayEl" min="1" max="30" value="12"></div>
+      <div class="sl"><label for="spentP">Budget spent</label><output id="spentPO"></output><input type="range" id="spentP" min="0" max="100" value="52"></div>
+      <div id="pace"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="tab" id="tab-cal">
+  <p class="lead">A live-service game runs on a calendar. This is a template year. Pick the launch month, then click any block to see the countdown playbook and the metrics to watch.</p>
+  <div class="row" style="margin-bottom:12px">
+    <label for="calStart" style="font-weight:700">Launch month</label>
+    <select id="calStart"></select>
+    <span id="lanefilters" class="row"></span>
+  </div>
+  <div class="card calwrap"><div class="cal" id="cal"></div></div>
+  <div class="detail" id="calDetail" style="margin-top:16px"></div>
+  <div class="note">Cadence reference: the physical Lorcana TCG has put out new sets roughly every three to four months, about four a year. The digital cadence here is a planning assumption, not an announced schedule. Feature names are examples.</div>
+</section>
+
+<!-- TEAM -->
+<section class="tab" id="tab-team">
+  <p class="lead">You lead through influence. Click a team to see what you need from them, what they need from you, and the rhythm that works.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Your partner network</h3><p class="sub">Eight teams from the job description.</p><div id="ringmap"></div></div>
+    <div class="card" id="teamDetail"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><h3>Launch readiness gates</h3><p class="sub">Tick items as they are confirmed. The go or no-go call comes from this list.</p></div>
+      <div id="readyRing"></div>
+    </div>
+    <div id="ready"></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="tab" id="tab-plan">
+  <p class="lead">What to actually do. Progress is kept while this page is open.</p>
+  <div class="grid g3" id="plan"></div>
+</section>
+</main>
+<footer>Unofficial candidate preparation tool. Not affiliated with or endorsed by Ravensburger or Disney. Colors are inspired by public branding, and all figures are illustrative. Public context used: the Disney Lorcana TCG launched in August 2023, Ravensburger has put out roughly four main sets per year, and a digital version for desktop and mobile was announced as in development at D23 in August 2026 with no release date given.</footer>
+<div id="tip"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C={blue:'#0B2E8F',sapphire:'#2F78E0',amber:'#E39A00',amethyst:'#7A4CC2',emerald:'#139A6A',ruby:'#D32749',steel:'#6F7F92',yellow:'#FFD400',navy:'#071B55'};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const money=v=>'$'+(Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':Math.abs(v)>=1e4?Math.round(v/1e3)+'k':Math.abs(v)>=100?Math.round(v).toLocaleString():v.toFixed(2));
+const compact=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'k':Math.round(v).toString();
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const store={};
+function save(k,v){store[k]=v;try{localStorage.setItem('lorc_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){if(k in store)return store[k];try{const x=localStorage.getItem('lorc_'+k);if(x!==null){store[k]=JSON.parse(x);return store[k]}}catch(e){}return d}
+const tip=$('#tip');
+function showTip(html,e){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;tip.style.left=x+'px';tip.style.top=Math.max(8,e.clientY-20)+'px'}
+function hideTip(){tip.style.display='none'}
+
+/* ---------- charts (plain SVG) ---------- */
+function lineChart(el,o){
+  const W=Math.max(300,el.clientWidth||600),H=o.h||250,m={l:52,r:16,t:16,b:30};
+  const n=o.labels.length,all=o.series.flatMap(s=>s.data);
+  const max=o.max!=null?o.max:Math.max(...all)*1.1,min=o.min!=null?o.min:0;
+  const X=i=>m.l+(W-m.l-m.r)*(n<2?.5:i/(n-1)),Y=v=>H-m.b-(H-m.t-m.b)*(v-min)/((max-min)||1);
+  const yf=o.yFmt||(v=>Math.round(v));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.aria||'chart'}">`;
+  for(let k=0;k<=4;k++){const v=min+(max-min)*k/4,yy=Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" class="grid"/><text x="${m.l-8}" y="${yy+4}" class="ax" text-anchor="end">${yf(v)}</text>`}
+  const step=Math.max(1,Math.ceil(n/(o.xTicks||10)));
+  o.labels.forEach((l,i)=>{if(i%step===0)s+=`<text x="${X(i)}" y="${H-9}" class="ax" text-anchor="middle">${l}</text>`});
+  (o.bands||[]).forEach(b=>{s+=`<rect x="${X(b.i)-13}" y="${m.t}" width="26" height="${H-m.t-m.b}" fill="${C.yellow}" opacity=".3"/><text x="${X(b.i)}" y="${m.t+11}" class="ax" text-anchor="middle" style="font-weight:700">${b.label}</text>`});
+  o.series.forEach(se=>{
+    const d=se.data.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+    if(se.area)s+=`<path d="${d} L${X(n-1)} ${Y(min)} L${X(0)} ${Y(min)}Z" fill="${se.color}" opacity=".12"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.6" ${se.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  s+=`<line class="cross" y1="${m.t}" y2="${H-m.b}" x1="-10" x2="-10"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/></svg>`;
+  el.innerHTML=s;
+  const svg=el.querySelector('svg'),cross=svg.querySelector('.cross'),hit=svg.querySelector('.hit');
+  hit.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);
+    const i=clamp(Math.round((px-m.l)/((W-m.l-m.r)/(n-1||1))),0,n-1);
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+    const tf=o.tipFmt||yf;
+    showTip(`<b>${o.labels[i]}</b><br>`+o.series.map(se=>`<span style="color:${se.color==='#0B2E8F'?'#9DB6FF':se.color}">●</span> ${se.name}: ${tf(se.data[i])}`).join('<br>'),e);
+  });
+  hit.addEventListener('mouseleave',()=>{cross.setAttribute('x1',-10);cross.setAttribute('x2',-10);hideTip()});
+  return o.series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join('');
+}
+function donut(el,items){
+  const tot=items.reduce((a,b)=>a+b.v,0)||1,R=84,r=52,cx=105,cy=105;let a0=-Math.PI/2,s=`<svg viewBox="0 0 210 210" width="210" height="210" role="img" aria-label="Spend share donut">`;
+  items.forEach(it=>{
+    const a1=a0+it.v/tot*Math.PI*2,big=a1-a0>Math.PI?1:0;
+    const p=(R0,a)=>`${(cx+R0*Math.cos(a)).toFixed(2)} ${(cy+R0*Math.sin(a)).toFixed(2)}`;
+    if(it.v/tot>.9999){s+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${it.color}" stroke-width="${R-r}"/>`}
+    else if(it.v>0)s+=`<path d="M${p(R,a0)} A${R} ${R} 0 ${big} 1 ${p(R,a1)} L${p(r,a1)} A${r} ${r} 0 ${big} 0 ${p(r,a0)}Z" fill="${it.color}" stroke="#fff" stroke-width="2"><title>${it.n}: ${(it.v/tot*100).toFixed(0)}%</title></path>`;
+    a0=a1;
+  });
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" style="font-size:12px;fill:#5B6786">7 channels</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#071B55">${money($('#budget').value*1)}</text></svg>`;
+  el.innerHTML=s;
+}
+function spark(v,dir,seed){
+  const pts=[];for(let i=0;i<12;i++){const t=(11-i)/11;pts.push(v*(1-dir*0.16*t+0.025*Math.sin(i*1.9+seed)))}
+  const mn=Math.min(...pts),mx=Math.max(...pts),W=180,H=30;
+  const d=pts.map((p,i)=>(i?'L':'M')+(i/11*W).toFixed(1)+' '+(H-3-(p-mn)/((mx-mn)||1)*(H-8)).toFixed(1)).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${C.sapphire}" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+function slider(id,label,min,max,step,val,fmt,hint){
+  return `<div class="sl"><label for="${id}">${label}</label><output id="${id}O">${fmt(val)}</output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">${hint?`<small>${hint}</small>`:''}</div>`;
+}
+function checklist(el,key,items){
+  const st=load('chk_'+key,{});
+  el.innerHTML=items.map((t,i)=>{const txt=typeof t==='string'?t:t[0],sub=typeof t==='string'?'':t[1];return `<label class="check ${st[i]?'done':''}"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${txt}${sub?`<small>${sub}</small>`:''}</span></label>`}).join('');
+  el.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{st[cb.dataset.i]=cb.checked;save('chk_'+key,st);cb.closest('.check').classList.toggle('done',cb.checked);if(el.onprogress)el.onprogress()}));
+  el.count=()=>[Object.values(st).filter(Boolean).length,items.length];
+}
+function ringSvg(p,label){
+  const R=38,c=2*Math.PI*R;
+  return `<svg class="ring" viewBox="0 0 96 96" role="img" aria-label="${label} ${Math.round(p*100)} percent"><circle cx="48" cy="48" r="${R}" fill="none" stroke="#E5EAF5" stroke-width="10"/><circle cx="48" cy="48" r="${R}" fill="none" stroke="${p>=1?C.emerald:C.blue}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#071B55">${Math.round(p*100)}%</text></svg>`;
+}
+
+/* ---------- model ---------- */
+const PRESET={
+  launch:{spend:1200000,cpi:2.4,organic:.55,conv:.030,arppu:34,payRet:.80,d1:.38,d7:.16,d30:.07,incr:.75},
+  live:{spend:450000,cpi:2.4,organic:1.0,conv:.030,arppu:30,payRet:.85,d1:.42,d7:.21,d30:.11,incr:.55}
+};
+function model(p){
+  const paid=p.spend/p.cpi,total=paid*(1+p.organic);
+  const r=m=>m===0?1:Math.min(1,p.d30*1.6)*Math.pow(.82,m-1);
+  const mau=[],payers=[],rev=[],cumNet=[],cumSpend=[];let cn=0,cs=0;
+  for(let t=0;t<12;t++){let mu=0,ap=0;for(let m=0;m<=t;m++){mu+=total*r(m);ap+=total*p.conv*Math.pow(p.payRet,m)}
+    mau.push(mu);payers.push(ap);rev.push(ap*p.arppu);cn+=ap*p.arppu*.7;cs+=p.spend;cumNet.push(cn);cumSpend.push(cs)}
+  const cac=p.spend/(total*p.conv);let ltv=0;for(let m=0;m<12;m++)ltv+=p.arppu*.7*Math.pow(p.payRet,m);
+  let cum=0,pb=null;for(let m=0;m<24;m++){cum+=total*p.conv*p.arppu*.7*Math.pow(p.payRet,m);if(cum>=p.spend){pb=m+1;break}}
+  let cg=0,ibm=null;for(let m=0;m<24;m++){cg+=total*p.conv*p.arppu*Math.pow(p.payRet,m);if(cg>=p.spend){ibm=m+1;break}}
+  let c12=0;for(let m=0;m<12;m++)c12+=total*p.conv*p.arppu*Math.pow(p.payRet,m);
+  return{paid,total,mau,payers,rev,cumNet,cumSpend,cac,ltv,pb,roas:c12/p.spend,cpiBlend:p.spend/total,
+    ibevMo:ibm||25,arpu:rev.map((v,i)=>v/mau[i]),payPct:payers.map((v,i)=>v/mau[i])};
+}
+
+/* ---------- state ---------- */
+const S={phase:'launch',tab:'mission',sim:{...PRESET.launch},stage:0,fn:0,kpi:'cac',cat:'all',cal:{start:load('calStart',0),sel:null,lanes:{launch:1,set:1,feat:1,evt:1,season:1}},team:0};
+const TABS=[['mission','Mission map'],['score','KPI scoreboard'],['funnel','Funnel and CAC'],['ret','Retention and engagement'],['sim','Revenue simulator'],['ibev','IBEV break-even'],['mix','Channel mix'],['cal','Live-ops calendar'],['team','Team and readiness'],['plan','30/60/90 plan']];
+
+/* ---------- content ---------- */
+const STAGES=[
+ {n:'Awareness',s:'Reach and intent',k:['Pre-registrations or wishlists','Share of voice','Reach and frequency','Branded search volume'],plays:['Trailer and reveal beats timed to Disney fan moments','Creator seeding before launch','Earned media around the digital debut'],own:'Brand, PR, creator, partnerships',q:'Which Disney and TCG moments can we ride, and what can we say publicly?'},
+ {n:'Acquisition',s:'Installs and signups',k:['CPI','CAC','Store conversion rate','CTR'],plays:['Always-on paid UA with creative testing','Store page and screenshot testing','Platform featuring pitches'],own:'Digital and performance marketing',q:'What is the blended CPI ceiling that still pays back?'},
+ {n:'Activation',s:'First-session success',k:['Tutorial completion','First match played','First deck built','Account link rate'],plays:['Onboarding messaging that matches the ad promise','Starter-deck guidance for TCG newcomers','Welcome email and push sequence'],own:'Product with marketing input',q:'What does a successful first ten minutes look like for a non-TCG Disney fan?'},
+ {n:'Engagement',s:'Playing habit',k:['DAU','DAU/MAU stickiness','Sessions per DAU','Event participation'],plays:['Weekly events and limited-time modes','Creator and community challenges','Seasonal storylines'],own:'Live-ops, community, marketing',q:'What is the weekly ritual that brings players back?'},
+ {n:'Retention',s:'Staying power',k:['D1, D7, D30 retention','Monthly churn','Resurrection rate','Win-back response'],plays:['Lifecycle messaging by player segment','Win-back offers timed to set drops','Content roadmaps shared in public'],own:'CRM, product, community',q:'Where does the curve break, and what content fixes it?'},
+ {n:'Monetization',s:'Value per player',k:['Payer conversion','ARPU','ARPPU','LTV','LTV:CAC'],plays:['First-purchase offers that respect new players','Bundles tied to set releases','Spend ethics review with product and legal'],own:'Product, monetization, marketing',q:'What offers feel fair for a family and collector audience?'},
+ {n:'Advocacy',s:'Players recruit players',k:['K-factor and referrals','Net sentiment','NPS','Creator and UGC volume'],plays:['Share and invite features','Community spotlights','Referral rewards that fit the game economy'],own:'Community and creator teams',q:'Which community leaders already carry the game?'}
+];
+const FNS=[
+ {t:'Global strategy and go-to-market',d:'Audience, acquisition, engagement, retention and loyalty strategy for launch and live-service.',kpi:['MAU','LTV:CAC','Payback'],own:'You set the plan and the targets that everything else rolls up to.',day1:['Read the product vision and any existing GTM draft','Draft a one-page audience and positioning hypothesis','Agree the three north-star KPIs with your lead'],tab:'score',tl:'Scoreboard'},
+ {t:'Campaigns across all channels',d:'Paid, owned, earned, creator, platform, community and partnership campaigns that translate features into stories.',kpi:['CPI','CAC','ROAS','Creator ROI'],own:'You brief, approve and measure campaigns, and you connect features to messages.',day1:['Inventory live channels and agency partners','Map each channel to a lifecycle stage','Pick one campaign to improve in week two'],tab:'mix',tl:'Channel mix'},
+ {t:'Plans for launches, updates, sets and events',d:'Marketing plans anchored to the live-ops calendar, built from player insight and performance data.',kpi:['Event participation','D7 retention','Set-week DAU lift'],own:'You own the calendar of marketing moments and what each one must achieve.',day1:['Get the live-ops roadmap for the next two quarters','Build the T-minus playbook for the next drop','Set a lift target for each moment'],tab:'cal',tl:'Calendar'},
+ {t:'KPIs, measurement and insight',d:'Define KPIs, build dashboards, analyze performance, and stay current on live-service and player trends.',kpi:['IBEV','ROAS','Cohort retention'],own:'You make the numbers trustworthy and turn them into recommendations.',day1:['List every metric definition and who owns it','Confirm attribution and event tracking works','Ship a first weekly performance note'],tab:'ret',tl:'Retention'},
+ {t:'Partnership, budget and launch readiness',d:'Align digital, product, dev, publishing, community, creative and regional teams. Manage budgets, approvals and about 10% travel.',kpi:['Budget pacing','Readiness gates','On-time assets'],own:'You lead through influence and keep everyone pointed at the same dates.',day1:['Meet each partner team and learn their constraints','Set a weekly launch-readiness stand-up','Confirm approval paths and budget owners'],tab:'team',tl:'Team and readiness'}
+];
+const TIME={launch:[18,30,14,14,24],live:[10,26,24,22,18]};
+const SEGS=[['Current Lorcana TCG players',3,5,1],['Lapsed players of other TCGs',4,4,3],['Disney fans new to TCGs',5,3,3],['Casual mobile card and strategy gamers',5,2,4],['Competitive digital TCG players',2,4,4],['Families who play together',3,3,2]];
+const KP=[
+ {id:'cpi',n:'CPI',full:'Cost per install',cat:'acq',t:'usd',dir:-1,tg:[2.0,1.9],f:'Marketing spend ÷ installs. Blended CPI includes organic installs.',why:'The first price tag on a player. It tells you how efficiently a channel turns attention into installs.',lev:'Creative testing, store page conversion, channel mix, creator share.',good:'Compare against your payback ceiling, not an industry average.',get:(m)=>m.cpiBlend},
+ {id:'cac',n:'CAC',full:'Customer acquisition cost',cat:'acq',t:'usd',dir:-1,tg:[45,40],f:'Marketing spend ÷ new paying players. In free-to-play, CAC is almost always per payer, not per install.',why:'The cost to win someone who actually spends. It is the denominator of LTV:CAC.',lev:'Anything that lifts install-to-payer conversion: onboarding, first-purchase offers, audience quality.',good:'Aim for payback inside the window your finance team accepts.',get:(m)=>m.cac},
+ {id:'cvr',n:'Store CVR',full:'Store page conversion rate',cat:'acq',t:'pct',dir:1,tg:[.26,.30],f:'Installs ÷ store page views.',why:'A cheap lever. A better store page lowers CPI for every channel at once.',lev:'Key art, screenshots, preview video, localized copy, ratings.',good:'Test one asset at a time and run it to significance.',get:(m,p)=>p==='launch'?.28:.33},
+ {id:'kf',n:'K-factor',full:'Viral coefficient',cat:'acq',t:'dec',dir:1,tg:[.10,.15],f:'Invites sent per player × invite conversion rate.',why:'Above 1.0 is rare. Even 0.15 cuts effective CAC meaningfully.',lev:'Friend invites, shareable decks, referral rewards.',good:'Treat it as a bonus, not a plan.',get:(m,p)=>p==='launch'?.12:.18},
+ {id:'mau',n:'MAU',full:'Monthly active users',cat:'eng',t:'num',dir:1,tg:[1200000,1000000],f:'Unique players active in a 30-day window.',why:'The headline audience size. Investors and partners will quote it first.',lev:'Acquisition volume and retention together.',good:'Always read it beside DAU/MAU, because MAU alone hides churn.',get:(m)=>m.mau[5]},
+ {id:'stick',n:'DAU/MAU',full:'Stickiness',cat:'eng',t:'pct',dir:1,tg:[.24,.26],f:'Daily active users ÷ monthly active users.',why:'How often players show up. Higher means a habit, not a visit.',lev:'Daily rewards, weekly events, social features.',good:'Compare week over week after each content drop.',get:(m,p)=>p==='launch'?.22:.28},
+ {id:'sess',n:'Sessions per DAU',full:'Sessions per daily player',cat:'eng',t:'dec',dir:1,tg:[2.8,3.4],f:'Total sessions ÷ DAU.',why:'Pairs with session length to describe how the game fits into a day.',lev:'Quick modes, notifications that respect players, daily goals.',good:'Watch it by segment, not only on average.',get:(m,p)=>p==='launch'?3.1:3.6},
+ {id:'evt',n:'Event participation',full:'Event participation rate',cat:'eng',t:'pct',dir:1,tg:[.30,.42],f:'Players who joined an event ÷ active players during the event.',why:'Tells you whether live-ops content is worth marketing.',lev:'Event teasers, in-game banners, creator challenges.',good:'Track by lapsed versus active players.',get:(m,p)=>p==='launch'?.31:.46},
+ {id:'d1',n:'D1',full:'Day-1 retention',cat:'ret',t:'pct',dir:1,tg:[.40,.42],f:'Players active on day 1 ÷ players who installed on day 0.',why:'The first impression test. Ads that overpromise show up here.',lev:'Onboarding, match between ad and game, first-session reward.',good:'About 40% is a common aim for strong mobile games. Verify for your genre.',get:(m,p)=>PRESET[p].d1},
+ {id:'d7',n:'D7',full:'Day-7 retention',cat:'ret',t:'pct',dir:1,tg:[.20,.22],f:'Players active on day 7 ÷ installs on day 0.',why:'Shows whether the core loop hooks players.',lev:'Early progression, first event, friend features.',good:'A flattening curve is healthier than a fast drop.',get:(m,p)=>PRESET[p].d7},
+ {id:'d30',n:'D30',full:'Day-30 retention',cat:'ret',t:'pct',dir:1,tg:[.09,.11],f:'Players active on day 30 ÷ installs on day 0.',why:'The long-term base you actually keep. It drives MAU and LTV.',lev:'Content cadence, social ties, collection depth.',good:'Look at the plateau, not just the number.',get:(m,p)=>PRESET[p].d30},
+ {id:'churn',n:'Payer churn',full:'Monthly payer churn',cat:'ret',t:'pct',dir:-1,tg:[.22,.16],f:'1 − monthly payer retention.',why:'Small changes compound through LTV.',lev:'Set releases, battle-pass style loops, win-back offers.',good:'Cut it by segment before you cut it overall.',get:(m,p)=>1-PRESET[p].payRet},
+ {id:'conv',n:'Payer conversion',full:'Install to payer rate',cat:'mon',t:'pct',dir:1,tg:[.035,.034],f:'New paying players ÷ installs.',why:'Sits between CPI and CAC. Double it and CAC halves.',lev:'First-purchase offer, starter bundles, onboarding.',good:'Segment by acquisition source.',get:(m,p)=>PRESET[p].conv},
+ {id:'arpu',n:'ARPU',full:'Average revenue per user',cat:'mon',t:'usd',dir:1,tg:[3.2,3.0],f:'Revenue ÷ active users in the same period. Here: monthly revenue ÷ MAU.',why:'Revenue spread across everyone, payers and non-payers.',lev:'Payer conversion and ARPPU.',good:'Always state the period (daily, monthly) and the denominator.',get:(m)=>m.arpu[5]},
+ {id:'arppu',n:'ARPPU',full:'Average revenue per paying user',cat:'mon',t:'usd',dir:1,tg:[32,32],f:'Revenue ÷ paying users in a period.',why:'How deeply payers spend. Collectors and competitors will differ.',lev:'Bundles, set tie-ins, cosmetic variety.',good:'Check the spread. A few big spenders can hide a weak base.',get:(m,p)=>PRESET[p].arppu},
+ {id:'ltv',n:'LTV (12 mo)',full:'Lifetime value per payer',cat:'mon',t:'usd',dir:1,tg:[120,125],f:'Net monthly revenue per payer × expected payer lifetime (12 months here, after 30% platform fees).',why:'What a paying player is worth. It sets how much you can pay to get one.',lev:'ARPPU and payer retention.',good:'Use cohort data, not a single average.',get:(m)=>m.ltv},
+ {id:'ratio',n:'LTV:CAC',full:'Value to cost ratio',cat:'mon',t:'x',dir:1,tg:[2.5,3.0],f:'LTV ÷ CAC.',why:'The core efficiency check. Around 3x is a common target for sustainable growth.',lev:'Raise LTV or lower CAC.',good:'During launch it can dip below target if payback is still acceptable.',get:(m)=>m.ltv/m.cac},
+ {id:'roas',n:'ROAS (12 mo)',full:'Return on ad spend',cat:'mon',t:'x',dir:1,tg:[2.5,3.5],f:'Gross cohort revenue over 12 months ÷ spend that acquired the cohort.',why:'Fast read on whether a channel earns its spend back.',lev:'Channel mix, retention, offer design.',good:'Track early ROAS (D7, D30) as a predictor and 12-month as truth.',get:(m)=>m.roas},
+ {id:'pb',n:'Payback',full:'Payback period (months)',cat:'mon',t:'mo',dir:-1,tg:[4,3],f:'Months until a cohort\'s net revenue covers what it cost to acquire.',why:'Cash discipline. A short payback lets you reinvest sooner.',lev:'Faster first purchase, higher early ARPPU, lower CPI.',good:'Agree the acceptable window with finance up front.',get:(m)=>m.pb||25},
+ {id:'ibev',n:'IBEV',full:'Iterative break-even volume (months to reach)',cat:'mon',t:'mo',dir:-1,tg:[2,2],f:'Sales a campaign must generate to repay its cost. IBEV = campaign cost ÷ margin per sales dollar. This tile shows how many months the modeled cohort needs to reach it on a gross-sales basis.',why:'It sets the bar a campaign must clear before it counts as a success, and it turns a vague "did it work" into a number.',lev:'Cut campaign cost, lift average order value, raise install-to-payer conversion, lower CPI.',good:'Judge each campaign against its own IBEV, then look at the ladder across rounds.',get:(m)=>m.ibevMo,extra:(m,p)=>`<div class="warnbox"><b>Break-even sales needed:</b> ${money(PRESET[p].spend)} on gross sales (${money(PRESET[p].spend/.7)} after 30% platform fees). The modeled cohort gets there in month ${m.ibevMo}. Open the IBEV tab to test one campaign.</div>`},
+ {id:'creator',n:'Creator yield',full:'Installs per $1k creator spend',cat:'brand',t:'num',dir:1,tg:[180,230],f:'Attributed installs ÷ (creator spend ÷ 1,000).',why:'Compares creators fairly on a single yardstick.',lev:'Creator fit, brief quality, unique codes and links.',good:'Add a quality view: payers per creator, not only installs.',get:(m,p)=>p==='launch'?210:260},
+ {id:'sent',n:'Net sentiment',full:'Positive minus negative mentions',cat:'brand',t:'pct',dir:1,tg:[.55,.65],f:'Share of positive mentions minus negative, rescaled to 0 to 100%.',why:'Your early warning system for community trouble.',lev:'Fast fixes, honest roadmaps, creator relations.',good:'Read the comments, not only the score.',get:(m,p)=>p==='launch'?.62:.71},
+ {id:'sov',n:'Share of voice',full:'Share of category conversation',cat:'brand',t:'pct',dir:1,tg:[.08,.12],f:'Mentions of your game ÷ mentions of all comparable digital TCGs.',why:'Shows how loud you are next to rivals.',lev:'Reveal moments, creator seeding, PR beats.',good:'Pick a fixed competitor set and keep it.',get:(m,p)=>p==='launch'?.09:.14}
+];
+const CATS=[['all','All metrics'],['acq','Acquisition'],['eng','Engagement'],['ret','Retention'],['mon','Monetization'],['brand','Brand and community']];
+function fmtK(t,v){return t==='usd'?money(v):t==='pct'?pct(v,v<.1?1:0):t==='x'?v.toFixed(1)+'x':t==='dec'?v.toFixed(2):t==='mo'?(v>24?'24+ mo':Math.round(v)+' mo'):compact(v)}
+const CH=[
+ {id:'paid',n:'Paid',c:C.sapphire,cpi:3.2,q:.9,ref:400000,ex:'Performance UA on social, search, video, ad networks',sug:{launch:38,live:30}},
+ {id:'owned',n:'Owned',c:C.emerald,cpi:.9,q:1.15,ref:80000,ex:'CRM, push, email, social profiles, companion app, site',sug:{launch:8,live:16}},
+ {id:'earned',n:'Earned',c:C.amber,cpi:1.2,q:1.1,ref:60000,ex:'Press, reviews, editorial features, PR moments',sug:{launch:7,live:6}},
+ {id:'creator',n:'Creator',c:C.amethyst,cpi:2.1,q:1.25,ref:150000,ex:'TCG and Disney creators on video and stream platforms',sug:{launch:17,live:15}},
+ {id:'platform',n:'Platform',c:C.steel,cpi:.8,q:1.0,ref:40000,ex:'Store featuring, PC launcher placements, platform co-marketing',sug:{launch:4,live:5}},
+ {id:'community',n:'Community',c:C.ruby,cpi:1.4,q:1.4,ref:70000,ex:'Discord, forums, events, local game stores, organized play',sug:{launch:12,live:16}},
+ {id:'partner',n:'Partnership',c:C.blue,cpi:1.8,q:1.1,ref:120000,ex:'Disney cross-promotion, retail, parks and co-marketing',sug:{launch:14,live:12}}
+];
+const LANES=[['launch','Launch',C.navy],['set','Card set drops',C.amethyst],['feat','Feature updates',C.sapphire],['evt','In-game events',C.emerald],['season','Seasonal moments',C.amber]];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SEASONS={1:'Lunar New Year and Valentine\'s',6:'Summer break',7:'Back to school',9:'Halloween',10:'Black Friday and Cyber week',11:'Holiday season'};
+const PLAYBOOK={
+ launch:{steps:[['T-90','Positioning, audience and KPI targets locked'],['T-60','Creative concepts, creator shortlist, store assets in production'],['T-45','Pre-registration push, press embargo plan, attribution test build'],['T-30','Creator seeding and early access, localization sign-off'],['T-14','Store pages final, CRM sequences loaded, community playbook ready'],['T-7','Go or no-go review, support macros and escalation tree'],['T-0','Launch. War-room dashboard, hourly checks for 72 hours'],['T+7','First read on D1, D7 trend, CPI and sentiment'],['T+30','Retro: retention, LTV:CAC, learnings into the live-service plan']],kpi:['Pre-registrations','CPI and CAC','D1 and D7','Net sentiment','Store rating']},
+ set:{steps:[['T-60','Brief: theme, hero cards, target audience'],['T-45','Reveal schedule and creator preview plan'],['T-30','Teaser cadence starts, CRM audience selected'],['T-14','Spoiler season. Community AMAs and pack-opening content'],['T-7','Final bids on paid, store featuring requests'],['T-0','Drop day. Monitor purchase funnel and server health'],['T+7','Lift versus baseline on DAU, ARPU, event participation'],['T+30','Retention of set-week cohort versus prior sets']],kpi:['DAU lift','ARPU and ARPPU','Set-week D7','Creator yield','Win-back rate']},
+ feat:{steps:[['T-45','Feature brief and player problem it solves'],['T-30','Messaging tested with community'],['T-14','Patch notes and tutorial copy reviewed'],['T-7','Teaser, in-game banner, CRM'],['T-0','Release and feedback watch'],['T+14','Adoption and retention effect']],kpi:['Feature adoption','D7 for adopters vs. non-adopters','Sentiment','Support tickets']},
+ evt:{steps:[['T-21','Event concept and reward table approved'],['T-10','Calendar, creative and CRM scheduled'],['T-3','Creator challenge and community post'],['T-0','Event live. Check participation hourly on day one'],['T+3','Mid-event nudge to lapsed players'],['T+7','Report: participation, DAU lift, spend lift']],kpi:['Event participation','DAU lift','Return of lapsed players','Spend per participant']},
+ season:{steps:[['T-45','Theme and offer concept'],['T-30','Creative and creator plan'],['T-14','Store and in-game seasonal skin'],['T-0','Seasonal moment live'],['T+14','Compare with last year or last season']],kpi:['Seasonal DAU','Offer conversion','ARPU','Sentiment']}
+};
+const TEAMS=[
+ {n:'Digital',g:['Paid media operations, analytics setup, web and store optimization'],y:['Channel plans, creative briefs, KPI targets'],c:'Weekly performance review',tip:'Agree on one attribution truth early.'},
+ {n:'Marketing',g:['Brand guidelines, PR, social calendar, wider campaign context'],y:['Game-specific insight, launch timing, measurement'],c:'Weekly planning sync',tip:'Keep the digital game on the shared brand calendar.'},
+ {n:'Product',g:['Roadmap, feature truth, onboarding and monetization plans'],y:['Player insight, acquisition quality feedback, market signals'],c:'Bi-weekly roadmap review',tip:'Bring player voice, not opinions.'},
+ {n:'Development',g:['Build dates, tracking hooks, risk flags, deep links'],y:['Early marketing needs, asset specs, event tracking requests'],c:'Launch stand-up in final 8 weeks',tip:'Ask for attribution SDK and event tracking early.'},
+ {n:'Publishing',g:['Platform relationships, store submissions, certification rules'],y:['Launch calendar, asset deadlines, featuring pitches'],c:'Weekly during launch',tip:'Platform asks often have long lead times.'},
+ {n:'Community',g:['Player pulse, sentiment, moderators, beta voices'],y:['Roadmap context, message guidance, early reveals for creators'],c:'Daily in launch, weekly in live',tip:'Treat community managers as your real-time research team.'},
+ {n:'Creative',g:['Key art, trailers, in-game promos, motion and copy'],y:['Clear briefs, test results on what works, approval windows'],c:'Brief kick-offs per campaign',tip:'Share creative test results, not just the winner.'},
+ {n:'Regional',g:['Local insights, language, legal and cultural checks, local partners'],y:['Global plan early, flexible assets, local budget guidance'],c:'Monthly across regions',tip:'Plan time zones and translation lead times into every date.'}
+];
+const READY=[['Positioning and key messages approved','Owner: Marketing lead'],['Key art, trailer and store screenshots final','Owner: Creative'],['Store pages and ASO ready in every launch region','Owner: Publishing and Digital'],['Attribution SDK and event tracking verified end to end','Owner: Development and Digital'],['Dashboards live: acquisition, retention, revenue','Owner: Marketing analytics'],['Creator kits shipped, disclosure rules shared','Owner: Marketing and Community'],['Community playbook and moderation plan ready','Owner: Community'],['Localization, legal and age-rating checks complete','Owner: Regional and Legal'],['Support macros and escalation tree published','Owner: Support'],['Budgets released, approvals logged, contingency set','Owner: Marketing lead and Finance'],['Go or no-go meeting held and decision recorded','Owner: Cross-functional leads']];
+const PLAN=[
+ {t:'First 30 days: learn',items:[['Meet every partner team','Ask what they need from marketing'],['Audit the stack','Attribution, product analytics, CRM, dashboards'],['Collect all definitions','Write one page: what each KPI means here'],['Play the competition','Spend a week inside the leading digital TCGs and note their onboarding and live-ops'],['Read the community','Sit in the main forums and Discord to hear raw feedback'],['Draft a hypothesis','Audience, positioning, three north-star KPIs']]},
+ {t:'Days 31 to 60: plan',items:[['Publish the GTM plan','One page, one deck, one set of targets'],['Build the first dashboard','Daily and weekly views with owners'],['Set up the testing backlog','Creative, store page, onboarding message tests'],['Lock the calendar','Next two quarters of marketing moments'],['Run one incrementality test','Even a small geo holdout teaches a lot'],['Agree on budget guardrails','CAC ceiling, payback window, reallocation rules']]},
+ {t:'Days 61 to 90: operate',items:[['Run the first full campaign loop','Brief, launch, read, retro'],['Present the first monthly business review','Wins, misses, next moves'],['Refine the channel mix','Shift budget by marginal return'],['Launch the lifecycle program','Welcome, activation, win-back, set-drop sequences'],['Share a player insight digest','Monthly, with three recommendations'],['Plan the next quarter and travel','Regional visits and partner meetings']]}
+];
+
+/* ---------- render: tabs ---------- */
+function buildTabs(){
+  $('#tabs').innerHTML=TABS.map(([id,t])=>`<button role="tab" data-t="${id}" class="${id===S.tab?'on':''}">${t}</button>`).join('');
+  $$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+}
+function go(id){
+  S.tab=id;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));
+  R[id]();window.scrollTo({top:0,behavior:'smooth'});
+}
+function setPhase(p){
+  S.phase=p;S.sim={...PRESET[p]};
+  $('#ph-launch').classList.toggle('on',p==='launch');$('#ph-live').classList.toggle('on',p==='live');
+  R[S.tab]();
+}
+
+const R={};
+/* mission */
+R.mission=function(){
+  $('#loop').innerHTML=STAGES.map((s,i)=>`<button class="stage ${i===S.stage?'on':''}" data-i="${i}"><b>${i+1}. ${s.n}</b><span>${s.s}</span></button>`).join('');
+  $$('#loop .stage').forEach(b=>b.onclick=()=>{S.stage=+b.dataset.i;R.mission()});
+  const s=STAGES[S.stage];
+  $('#stageDetail').innerHTML=`<h4>${s.n}: ${s.s}</h4><div class="cols"><div><b>Metrics you watch</b><ul>${s.k.map(k=>`<li>${k}</li>`).join('')}</ul></div><div><b>Plays you can run</b><ul>${s.plays.map(k=>`<li>${k}</li>`).join('')}</ul></div><div><b>Who helps</b><p style="margin:6px 0;font-size:13.5px">${s.own}</p><b>Question to ask</b><p style="margin:6px 0 0;font-size:13.5px">${s.q}</p></div></div>`;
+  $('#fns').innerHTML=FNS.map((f,i)=>`<button class="fn ${i===S.fn?'on':''}" data-i="${i}"><span class="num">${i+1}</span><h4>${f.t}</h4><p>${f.d}</p></button>`).join('');
+  $$('#fns .fn').forEach(b=>b.onclick=()=>{S.fn=+b.dataset.i;R.mission()});
+  const f=FNS[S.fn];
+  $('#fnDetail').innerHTML=`<h4>${f.t}</h4><div class="cols"><div><b>What you own</b><p style="margin:6px 0;font-size:13.5px">${f.own}</p><div class="row">${f.kpi.map(k=>`<span class="chip">${k}</span>`).join('')}</div></div><div><b>Day-one moves</b><ul>${f.day1.map(k=>`<li>${k}</li>`).join('')}</ul></div><div><b>Go deeper</b><p style="margin:6px 0"><button class="btn" id="fnGo">Open: ${f.tl}</button></p></div></div>`;
+  $('#fnGo').onclick=()=>go(f.tab);
+  const names=['Strategy and GTM','Campaign delivery','Launch and content planning','Measurement and insight','Partners and budget'];
+  $('#timebars').innerHTML=TIME[S.phase].map((v,i)=>`<div class="hbar"><span>${names[i]}</span><div class="t"><i style="width:${v*2.5}%;background:${[C.blue,C.sapphire,C.amethyst,C.emerald,C.amber][i]}"></i></div><b>${v}%</b></div>`).join('')+`<div class="note">${S.phase==='launch'?'At launch, campaign delivery and cross-team alignment dominate.':'In live-service, planning and measurement take a bigger share, because the calendar and the numbers run the game.'}</div>`;
+  const rows=SEGS.map(([n,a,b,c])=>({n,a,b,c,sc:a*b/c})),mx=Math.max(...rows.map(r=>r.sc));
+  rows.sort((x,y)=>y.sc-x.sc);
+  $('#segtbl').innerHTML=`<tr><th>Segment</th><th class="n">Size</th><th class="n">Fit</th><th class="n">Cost</th><th>Priority</th></tr>`+rows.map(r=>`<tr><td>${r.n}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.c}</td><td style="width:150px"><div class="hbar" style="grid-template-columns:1fr 30px;margin:0"><div class="t"><i style="width:${r.sc/mx*100}%"></i></div><b>${Math.round(r.sc/mx*100)}</b></div></td></tr>`).join('');
+};
+/* scoreboard */
+function status(k,v){
+  const t=k.tg[S.phase==='launch'?0:1];const ok=k.dir===1?v>=t:v<=t,near=k.dir===1?v>=t*.85:v<=t*1.15;
+  return ok?['good','On track']:near?['warn','Watch']:['bad','Off track'];
+}
+R.score=function(){
+  const m=model(PRESET[S.phase]);
+  $('#catfilters').innerHTML=CATS.map(([id,t])=>`<button class="pill ${S.cat===id?'on':''}" data-c="${id}">${t}</button>`).join('');
+  $$('#catfilters .pill').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;R.score()});
+  const list=KP.filter(k=>S.cat==='all'||k.cat===S.cat);
+  $('#kpis').innerHTML=list.map((k,i)=>{const v=k.get(m,S.phase),[cl,tx]=status(k,v);return `<button class="kpi ${k.id===S.kpi?'on':''}" data-id="${k.id}"><div class="h"><span class="nm">${k.n}</span><span class="chip ${cl}">${tx}</span></div><div class="v">${fmtK(k.t,v)}</div><div class="tg">Target ${fmtK(k.t,k.tg[S.phase==='launch'?0:1])}</div>${spark(v,k.dir*-1*-1,i)}</button>`}).join('');
+  $$('#kpis .kpi').forEach(b=>b.onclick=()=>{S.kpi=b.dataset.id;R.score()});
+  if(!list.find(k=>k.id===S.kpi))S.kpi=list[0].id;
+  const k=KP.find(x=>x.id===S.kpi),v=k.get(m,S.phase),[cl,tx]=status(k,v);
+  const defs=load('defs',{});const f=defs[k.id]||k.f;
+  $('#kpiDetail').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${k.n}</h3><span class="chip ${cl}">${tx}</span></div><p class="sub">${k.full}</p>
+  <div style="font-size:30px;font-weight:800;color:var(--navy)">${fmtK(k.t,v)}</div>
+  <p class="sub">Target for this phase: ${fmtK(k.t,k.tg[S.phase==='launch'?0:1])} · ${k.dir===1?'higher is better':'lower is better'}</p>
+  <b style="font-size:13px">Formula</b><p style="margin:4px 0 10px;font-size:13.5px" id="fdef">${f}</p>
+  ${k.edit?`<div class="warnbox"><b>Check this one with your team.</b> ${k.good}<textarea id="defEdit" aria-label="Edit definition">${f}</textarea><button class="btn alt" id="defSave" style="margin-top:6px">Save my definition</button></div>`:''}
+  ${k.extra?k.extra(m,S.phase):''}<b style="font-size:13px">Why it matters</b><p style="margin:4px 0 10px;font-size:13.5px">${k.why}</p>
+  <b style="font-size:13px">Levers</b><p style="margin:4px 0 10px;font-size:13.5px">${k.lev}</p>
+  ${k.edit?'':`<b style="font-size:13px">Habit</b><p style="margin:4px 0;font-size:13.5px">${k.good}</p>`}`;
+  if(k.edit)$('#defSave').onclick=()=>{defs[k.id]=$('#defEdit').value;save('defs',defs);$('#fdef').textContent=defs[k.id]};
+};
+/* funnel */
+const FN={cpm:9,ctr:.011,cvr:.28,acct:.82,tut:.64,d1:.65,pay:.09};
+R.funnel=function(){
+  const sl=[['cpm','CPM (cost per 1,000 impressions)',3,25,.5,v=>'$'+v.toFixed(1),'Auction price for attention.'],['ctr','Click-through rate',.003,.03,.0005,v=>pct(v,2),'Ad creative and targeting.'],['cvr','Store conversion (click to install)',.1,.5,.01,v=>pct(v,0),'Store page and promise match.'],['acct','Account created',.5,.98,.01,v=>pct(v,0),'Sign-up friction.'],['tut','Tutorial completed',.3,.9,.01,v=>pct(v,0),'First-session design.'],['d1','Returned on day 1 (of completers)',.3,.9,.01,v=>pct(v,0),'Reason to come back.'],['pay','Paid (of day-1 returners)',.02,.2,.005,v=>pct(v,1),'Offer and fit.']];
+  $('#funnelSliders').innerHTML=sl.map(([id,l,a,b,s,f,h])=>slider('f_'+id,l,a,b,s,FN[id],f,h)).join('');
+  sl.forEach(([id,,,,,f])=>{$('#f_'+id).oninput=e=>{FN[id]=+e.target.value;$('#f_'+id+'O').textContent=f(FN[id]);drawFunnel()}});
+  drawFunnel();
+};
+function drawFunnel(){
+  const imp=1e6,clicks=imp*FN.ctr,inst=clicks*FN.cvr,acct=inst*FN.acct,tut=acct*FN.tut,d1=tut*FN.d1,pay=d1*FN.pay;
+  const st=[['Impressions',imp],['Clicks',clicks],['Installs',inst],['Accounts',acct],['Tutorial done',tut],['Back on day 1',d1],['Paying players',pay]];
+  $('#funnelBars').innerHTML=st.map(([n,v],i)=>{const w=Math.max(6,Math.log10(v+1)/Math.log10(imp)*100);const prev=i?v/st[i-1][1]:1;return `<div class="fs"><span>${n}</span><div><div class="bar" style="width:${w}%">${compact(v)}</div></div><span style="color:var(--mute)">${i?pct(prev,prev<.1?1:0)+' of prior':'start'}</span></div>`}).join('')+`<p class="note">Bars use a log scale so small steps stay visible.</p>`;
+  const spend=imp/1000*FN.cpm,cpi=spend/inst,cac=spend/pay,d1r=d1/inst;
+  $('#funnelOut').innerHTML=`<div class="o"><small>Spend</small><b>${money(spend)}</b></div><div class="o hl"><small>CPI</small><b>${money(cpi)}</b></div><div class="o"><small>D1 retention</small><b>${pct(d1r,0)}</b></div><div class="o"><small>Install to payer</small><b>${pct(pay/inst,1)}</b></div><div class="o hl"><small>CAC (per payer)</small><b>${money(cac)}</b></div>`;
+}
+/* retention */
+const RT={d1:.38,d7:.16,d30:.07};
+const HEALTHY={d1:.40,d7:.20,d30:.10};
+function curve(a){const pts=[[1,a.d1],[7,a.d7],[30,a.d30]],out=[];for(let d=1;d<=30;d++){let i=d<=7?0:1;const[x0,y0]=pts[i],[x1,y1]=pts[i+1];const t=(Math.log(d)-Math.log(x0))/(Math.log(x1)-Math.log(x0));out.push(y0*Math.pow(y1/y0,t))}return out}
+R.ret=function(){
+  Object.assign(RT,{d1:PRESET[S.phase].d1,d7:PRESET[S.phase].d7,d30:PRESET[S.phase].d30});
+  $('#retSliders').innerHTML=slider('r_d1','Day 1',.2,.6,.01,RT.d1,v=>pct(v,0))+slider('r_d7','Day 7',.05,.35,.01,RT.d7,v=>pct(v,0))+slider('r_d30','Day 30',.02,.2,.01,RT.d30,v=>pct(v,0));
+  ['d1','d7','d30'].forEach(k=>$('#r_'+k).oninput=e=>{RT[k]=+e.target.value;$('#r_'+k+'O').textContent=pct(RT[k],0);drawRet()});
+  drawRet();drawDau();drawHeat();
+};
+function drawRet(){
+  const a=curve(RT),b=curve(HEALTHY);
+  $('#retLegend').innerHTML=lineChart($('#retChart'),{labels:a.map((_,i)=>'D'+(i+1)),series:[{name:'Your curve',color:C.blue,data:a,area:1},{name:'Healthy target',color:C.amber,data:b,dash:1}],yFmt:v=>pct(v,0),tipFmt:v=>pct(v,1),max:.5,xTicks:8,aria:'Retention curve'});
+}
+function drawDau(){
+  const live=S.phase==='live',base=live?210000:120000;
+  const drops=live?[2,6,10]:[1,5,9],lab=['Set','Event','Set'];
+  const dau=[],mau=[];
+  for(let w=0;w<12;w++){let v=base*(1+(live?.015:.09)*w);drops.forEach((d,j)=>{const dt=w-d;if(dt>=0)v+=base*(j%2?.12:.22)*Math.exp(-dt/1.4)});dau.push(Math.round(v));}
+  dau.forEach((v,w)=>{const win=dau.slice(Math.max(0,w-3),w+1);mau.push(Math.round(win.reduce((a,b)=>a+b,0)/win.length*(live?3.6:4.1)))});
+  lineChart($('#dauChart'),{labels:dau.map((_,i)=>'W'+(i+1)),series:[{name:'MAU',color:C.sapphire,data:mau,area:1},{name:'DAU',color:C.blue,data:dau}],bands:drops.map((d,j)=>({i:d,label:lab[j]})),yFmt:v=>compact(v),tipFmt:v=>compact(v),xTicks:12,aria:'DAU and MAU'});
+  const peak=Math.max(...dau),stk=dau[11]/mau[11];
+  $('#dauOut').innerHTML=`<div class="o"><small>Latest DAU</small><b>${compact(dau[11])}</b></div><div class="o"><small>Latest MAU</small><b>${compact(mau[11])}</b></div><div class="o hl"><small>DAU/MAU</small><b>${pct(stk,0)}</b></div><div class="o"><small>Peak week DAU</small><b>${compact(peak)}</b></div>`;
+}
+function drawHeat(){
+  const ph=PRESET[S.phase],off=[0,.02,-.01,.04,.01,.06,.0,.03];
+  const rows=['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6','Wk 7','Wk 8'];
+  const cols=[['D1',ph.d1],['D7',ph.d7],['D14',(ph.d7+ph.d30)/2*1.05],['D30',ph.d30]];
+  const col=v=>{const t=clamp(v/.5,0,1),r=Math.round(237-t*(237-11)),g=Math.round(243-t*(243-46)),b=Math.round(255-t*(255-143));return `rgb(${r},${g},${b})`};
+  $('#heat').innerHTML=`<tr><th>Cohort</th>${cols.map(c=>`<th style="text-align:center">${c[0]}</th>`).join('')}</tr>`+rows.map((r,i)=>`<tr><th style="text-transform:none;font-size:13px;color:var(--ink)">${r}${i===3||i===5?' <span class="chip y">set week</span>':''}</th>${cols.map((c,j)=>{const bump=(i===3||i===5)?.04*(1-j*.2):0;const v=Math.max(.01,c[1]+off[i]*(1-j*.22)*c[1]*3+bump*c[1]*2);return `<td style="background:${col(v)};color:${v>.22?'#fff':'#071B55'}" title="${r} ${c[0]}: ${pct(v,1)}">${pct(v,0)}</td>`}).join('')}</tr>`).join('');
+}
+/* simulator */
+R.sim=function(){
+  const P=S.sim;
+  const defs=[['spend','Monthly spend',100000,3000000,50000,money,'Total marketing spend each month.'],['cpi','Paid CPI',.8,6,.1,v=>'$'+v.toFixed(2),'Cost per paid install.'],['organic','Organic lift',0,1.5,.05,v=>'+'+pct(v,0),'Free installs per paid install from brand, store and word of mouth.'],['conv','Install to payer',.01,.08,.001,v=>pct(v,1),'Share of installs who pay.'],['arppu','ARPPU per month',10,80,1,v=>'$'+v,'Monthly spend per paying player.'],['payRet','Payer monthly retention',.5,.95,.01,v=>pct(v,0),'Payers still paying next month.'],['d1','D1 retention',.2,.6,.01,v=>pct(v,0),''],['d7','D7 retention',.05,.35,.01,v=>pct(v,0),''],['d30','D30 retention',.02,.2,.01,v=>pct(v,0),'Drives MAU.']];
+  $('#simSliders').innerHTML=defs.map(([id,l,a,b,s,f,h])=>slider('s_'+id,l,a,b,s,P[id],f,h)).join('');
+  defs.forEach(([id,,,,,f])=>{$('#s_'+id).oninput=e=>{P[id]=+e.target.value;$('#s_'+id+'O').textContent=f(P[id]);drawSim()}});
+  $('#simReset').onclick=()=>{S.sim={...PRESET[S.phase]};R.sim()};
+  drawSim();
+};
+function drawSim(){
+  const P=S.sim,m=model(P),i=11;
+  const ratio=m.ltv/m.cac;
+  $('#simOut').innerHTML=[['Total installs / mo',compact(m.total)],['Blended CPI',money(m.cpiBlend)],['CAC (per payer)',money(m.cac),1],['LTV (12 mo)',money(m.ltv)],['LTV:CAC',ratio.toFixed(1)+'x',1],['Payback',m.pb?m.pb+' mo':'24+ mo',1],['MAU (month 12)',compact(m.mau[i])],['ARPU (month 12)',money(m.arpu[i])],['Payers % of MAU',pct(m.payPct[i],1)],['ROAS (12 mo)',m.roas.toFixed(2)+'x'],['IBEV (gross, months)',m.ibevMo>24?'24+ mo':m.ibevMo+' mo'],['12-mo net revenue',money(m.cumNet[i])]].map(([a,b,h])=>`<div class="o ${h?'hl':''}"><small>${a}</small><b>${b}</b></div>`).join('');
+  const verdict=ratio>=3?'Healthy: LTV is at least 3x CAC.':ratio>=1.5?'Workable but thin. Look at CPI, conversion and payer retention.':'Unsustainable at this spend. Fix efficiency before scaling.';
+  $('#simNote').innerHTML=`<b>Read-out:</b> ${verdict} Payback ${m.pb?'lands in month '+m.pb:'is beyond two years'}. ARPU = payers % of MAU × ARPPU, so lifting either payer conversion or ARPPU moves ARPU directly.`;
+  const labels=MONTHS.map((_,k)=>'M'+(k+1));
+  lineChart($('#simChart'),{labels,series:[{name:'Cumulative net revenue',color:C.emerald,data:m.cumNet,area:1},{name:'Cumulative spend',color:C.ruby,data:m.cumSpend,dash:1}],yFmt:money,tipFmt:money,xTicks:12,aria:'Cumulative revenue vs spend'});
+  lineChart($('#simChart2'),{labels,series:[{name:'MAU',color:C.sapphire,data:m.mau,area:1}],yFmt:compact,tipFmt:v=>compact(v),xTicks:12,h:200,aria:'MAU by month'});
+}
+/* IBEV */
+const IB={cost:10000,basis:'rev',cm:.55,aov:14,opp:2.4,conv:.03,sales:6500,total:14000,next:6000,rows:[[10000,6200],[10000,9100],[8000,11200],[8000,12800],[6000,9800]]};
+const mf=()=>IB.basis==='rev'?1:IB.basis==='net'?.7:IB.cm;
+R.ibev=function(){
+  $('#ibBasis').innerHTML=[['rev','Gross sales (1:1)'],['net','After 30% platform fees'],['cm','Custom margin']].map(([id,t])=>`<button class="pill ${IB.basis===id?'on':''}" data-b="${id}">${t}</button>`).join('');
+  $$('#ibBasis .pill').forEach(b=>b.onclick=()=>{IB.basis=b.dataset.b;R.ibev()});
+  const sl=[['cost','Campaign cost',1000,250000,1000,money,'A video, ad flight, creator fee or event.'],['aov','Average order value',3,60,1,v=>'$'+v,'Typical purchase: a pack, bundle or card.'],['opp','Orders per payer in the window',1,5,.1,v=>v.toFixed(1),'How many purchases one paying player makes.'],['conv','Install to payer rate',.01,.08,.001,v=>pct(v,1),'Used to turn payers into installs needed.'],['sales','Attributed sales so far',0,100000,500,money,'From your attribution tool.'],['total','Expected total attributable sales',1000,150000,500,money,'Your forecast for the whole campaign window.']];
+  if(IB.basis==='cm')sl.splice(1,0,['cm','Contribution margin',.1,.95,.01,v=>pct(v,0),'Share of each sales dollar left after fees, goods and royalties.']);
+  $('#ibSliders').innerHTML=sl.map(([id,l,a,b,s,f,h])=>slider('ib_'+id,l,a,b,s,IB[id],f,h)).join('');
+  sl.forEach(([id,,,,,f])=>{$('#ib_'+id).oninput=e=>{IB[id]=+e.target.value;$('#ib_'+id+'O').textContent=f(IB[id]);drawIbev()}});
+  $('#ibNext').value=IB.next;$('#ibNext').oninput=e=>{IB.next=+e.target.value||0;calcLadder()};
+  buildLadder();drawIbev();
+};
+function drawIbev(){
+  const f=mf(),ibev=IB.cost/f,orders=ibev/IB.aov,payers=orders/IB.opp,inst=payers/IB.conv,maxCpi=IB.cost/inst;
+  const prog=IB.sales/ibev,rem=Math.max(0,ibev-IB.sales),net=IB.sales*f-IB.cost;
+  const cl=prog>=1?'good':prog>=.7?'warn':'bad',tx=prog>=1?'Break-even reached':prog>=.7?'Close':'Below break-even';
+  $('#ibOut').innerHTML=`<div class="o hl"><small>IBEV (sales needed)</small><b>${money(ibev)}</b></div><div class="o"><small>Orders needed</small><b>${compact(orders)}</b></div><div class="o"><small>Paying players</small><b>${compact(payers)}</b></div><div class="o"><small>Installs needed</small><b>${compact(inst)}</b></div><div class="o hl"><small>Break-even CPI</small><b>${money(maxCpi)}</b></div><div class="o"><small>Break-even ROAS</small><b>${(1/f).toFixed(2)}x</b></div>`;
+  $('#ibEx').innerHTML=`<b>Reading it:</b> if you pay more than ${money(maxCpi)} per install, this campaign cannot break even at these assumptions. The same ${money(IB.cost)} needs ${money(IB.cost)} of sales on a gross basis, ${money(IB.cost/.7)} after 30% platform fees.`;
+  const w=Math.min(prog,1.5)/1.5*100;
+  $('#ibProg').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="chip ${cl}">${tx}</span><b style="font-size:20px">${(prog*100).toFixed(0)}% of IBEV</b></div>
+  <div style="position:relative;height:22px;background:#EDF1FA;border-radius:999px;margin:12px 0;overflow:hidden"><div style="height:100%;width:${w}%;background:${prog>=1?C.emerald:C.blue};transition:width .3s"></div><div style="position:absolute;left:66.67%;top:0;bottom:0;border-left:3px solid ${C.yellow}"></div></div>
+  <div class="out"><div class="o"><small>Sales so far</small><b>${money(IB.sales)}</b></div><div class="o"><small>Still to sell</small><b>${money(rem)}</b></div><div class="o ${net>=0?'':''}"><small>${net>=0?'Profit so far':'Loss so far'}</small><b>${money(Math.abs(net))}</b></div></div><p class="note">The yellow line marks break-even. Anything to its right is return above cost.</p>`;
+  const r=.62,ws=[];let sum=0;for(let k=0;k<8;k++){ws.push(Math.pow(r,k));sum+=ws[k]}
+  let c=0;const cum=ws.map(x=>{c+=IB.total*x/sum;return c});
+  $('#ibLegend').innerHTML=lineChart($('#ibChart'),{labels:cum.map((_,i)=>'Wk '+(i+1)),series:[{name:'Forecast cumulative sales',color:C.emerald,data:cum,area:1},{name:'IBEV',color:C.ruby,data:cum.map(()=>ibev),dash:1}],yFmt:money,tipFmt:money,xTicks:8,max:Math.max(IB.total,ibev)*1.1,aria:'Cumulative sales against IBEV'});
+  const wk=cum.findIndex(v=>v>=ibev);
+  $('#ibWeek').innerHTML=wk>=0?`<b>Forecast:</b> break-even in week ${wk+1}. Total forecast ${money(IB.total)} is ${(IB.total/ibev*100).toFixed(0)}% of IBEV.`:`<b>Forecast:</b> the campaign does not break even within eight weeks. It falls short by ${money(ibev-IB.total)}. Lower the cost, lift conversion or order value, or extend the window.`;
+}
+function buildLadder(){
+  $('#ibLadder').innerHTML=`<thead><tr><th>Round</th><th class="n">Cost</th><th class="n">Attributed sales</th><th class="n">IBEV</th><th class="n">Coverage</th><th class="n">Net</th><th class="n">Cumulative net</th></tr></thead><tbody>`+IB.rows.map((r,i)=>`<tr><td>Round ${i+1}</td><td class="n"><input type="number" min="0" step="500" value="${r[0]}" data-i="${i}" data-k="0" style="width:96px" aria-label="Round ${i+1} cost"></td><td class="n"><input type="number" min="0" step="500" value="${r[1]}" data-i="${i}" data-k="1" style="width:96px" aria-label="Round ${i+1} sales"></td><td class="n" id="il_i${i}"></td><td class="n" id="il_c${i}"></td><td class="n" id="il_n${i}"></td><td class="n" id="il_cn${i}"></td></tr>`).join('')+`</tbody>`;
+  $$('#ibLadder input').forEach(inp=>inp.oninput=()=>{IB.rows[+inp.dataset.i][+inp.dataset.k]=+inp.value||0;calcLadder()});
+  calcLadder();
+}
+function calcLadder(){
+  const f=mf(),sg=v=>(v<0?'-':'')+money(Math.abs(v));let cum=0;
+  IB.rows.forEach((r,i)=>{const ib=r[0]/f,net=r[1]*f-r[0],cov=ib?r[1]/ib:0;cum+=net;
+    $('#il_i'+i).textContent=money(ib);
+    $('#il_c'+i).innerHTML=`<span class="chip ${cov>=1?'good':cov>=.7?'warn':'bad'}">${(cov*100).toFixed(0)}%</span>`;
+    $('#il_n'+i).textContent=sg(net);$('#il_cn'+i).textContent=sg(cum)});
+  const need=IB.next/f,clear=need+Math.max(0,-cum)/f;
+  $('#ibNextOut').innerHTML=`needs <b>${money(need)}</b> of sales to break even`+(cum<0?`, and <b>${money(clear)}</b> to also clear the ${money(-cum)} cumulative deficit.`:`. You are ${money(cum)} ahead overall.`);
+}
+
+/* mix */
+const MIX={budget:1200000,sh:{}};
+function mixCalc(){
+  const tot=Object.values(MIX.sh).reduce((a,b)=>a+b,0)||1;
+  return CH.map(c=>{const share=MIX.sh[c.id]/tot,spend=MIX.budget*share,eff=c.cpi*Math.pow(Math.max(spend,1000)/c.ref,.15),inst=spend/eff,pay=inst*PRESET[S.phase].conv*c.q;return{...c,share,spend,eff,inst,pay,cac:pay?spend/pay:0}});
+}
+R.mix=function(){
+  if(!Object.keys(MIX.sh).length)CH.forEach(c=>MIX.sh[c.id]=c.sug[S.phase]);
+  $('#budget').value=MIX.budget;$('#budgetO').textContent=money(MIX.budget);
+  $('#budget').oninput=e=>{MIX.budget=+e.target.value;$('#budgetO').textContent=money(MIX.budget);drawMix()};
+  $('#mixSliders').innerHTML=CH.map(c=>slider('m_'+c.id,`<span style="color:${c.c}">●</span> ${c.n}`,0,60,1,MIX.sh[c.id],v=>v,c.ex)).join('');
+  CH.forEach(c=>$('#m_'+c.id).oninput=e=>{MIX.sh[c.id]=+e.target.value;$('#m_'+c.id+'O').textContent=MIX.sh[c.id];drawMix()});
+  $('#mixPhase').onclick=()=>{CH.forEach(c=>MIX.sh[c.id]=c.sug[S.phase]);R.mix()};
+  $('#mixToSim').onclick=()=>{const r=mixCalc(),sp=r.reduce((a,b)=>a+b.spend,0),ins=r.reduce((a,b)=>a+b.inst,0),pay=r.reduce((a,b)=>a+b.pay,0);S.sim.spend=MIX.budget;S.sim.cpi=clamp(sp/ins,.8,6);S.sim.organic=PRESET[S.phase].organic;S.sim.conv=clamp(pay/ins,.01,.08);go('sim')};
+  ['dayEl','spentP'].forEach(id=>$('#'+id).oninput=drawPace);
+  drawMix();drawPace();
+};
+function drawMix(){
+  const r=mixCalc(),sp=r.reduce((a,b)=>a+b.spend,0),ins=r.reduce((a,b)=>a+b.inst,0),pay=r.reduce((a,b)=>a+b.pay,0);
+  $('#budgetO').textContent=money(MIX.budget);
+  CH.forEach(c=>$('#m_'+c.id+'O').textContent=MIX.sh[c.id]);
+  donut($('#donut'),r.map(x=>({n:x.n,v:x.share,color:x.c})));
+  $('#donutLegend').innerHTML=r.map(x=>`<div class="hbar" style="grid-template-columns:100px 1fr 42px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.c};margin-right:6px"></i>${x.n}</span><div class="t"><i style="width:${x.share*100/.6}%;background:${x.c}"></i></div><b>${Math.round(x.share*100)}%</b></div>`).join('');
+  $('#mixTbl').innerHTML=`<tr><th>Channel</th><th class="n">Spend</th><th class="n">Eff. CPI</th><th class="n">Installs</th><th class="n">Payers</th><th class="n">CAC</th></tr>`+r.map(x=>`<tr><td><span style="color:${x.c}">●</span> ${x.n}</td><td class="n">${money(x.spend)}</td><td class="n">${money(x.eff)}</td><td class="n">${compact(x.inst)}</td><td class="n">${compact(x.pay)}</td><td class="n">${x.cac?money(x.cac):'n/a'}</td></tr>`).join('');
+  $('#mixOut').innerHTML=`<div class="o hl"><small>Blended CPI</small><b>${money(sp/ins)}</b></div><div class="o hl"><small>Blended CAC</small><b>${money(sp/pay)}</b></div><div class="o"><small>Installs from this mix</small><b>${compact(ins)}</b></div><div class="o"><small>New payers</small><b>${compact(pay)}</b></div>`;
+}
+function drawPace(){
+  const d=+$('#dayEl').value,s=+$('#spentP').value;$('#dayElO').textContent='Day '+d;$('#spentPO').textContent=s+'%';
+  const exp=d/30*100,diff=s-exp,cl=Math.abs(diff)<=5?'good':Math.abs(diff)<=12?'warn':'bad',tx=Math.abs(diff)<=5?'On pace':diff>0?'Overspending':'Underspending';
+  $('#pace').innerHTML=`<span class="chip ${cl}">${tx}</span><p style="font-size:13px;margin:8px 0 0">Expected: ${exp.toFixed(0)}% spent by day ${d}. Actual: ${s}%. Gap: ${diff>0?'+':''}${diff.toFixed(0)} points (${money(Math.abs(diff)/100*MIX.budget)}).</p>`;
+}
+/* calendar */
+function calItems(){
+  const st=S.cal.start,items=[];
+  items.push({lane:'launch',m:0,n:'Global launch',type:'launch'});
+  [0,3,6,9].forEach((m,i)=>items.push({lane:'set',m,n:'Set '+(i+1)+' drop',type:'set'}));
+  [[2,'Feature: ranked play (example)'],[5,'Feature: deck sharing (example)'],[8,'Feature: spectator mode (example)'],[11,'Feature: guilds (example)']].forEach(([m,n])=>items.push({lane:'feat',m,n,type:'feat'}));
+  for(let m=0;m<12;m++)items.push({lane:'evt',m,n:'Weekend event',type:'evt'});
+  for(let m=0;m<12;m++){const cm=(st+m)%12;if(SEASONS[cm])items.push({lane:'season',m,n:SEASONS[cm],type:'season'})}
+  return items.map((x,i)=>({...x,id:i}));
+}
+R.cal=function(){
+  $('#calStart').innerHTML=MONTHS.map((m,i)=>`<option value="${i}" ${i===S.cal.start?'selected':''}>${m}</option>`).join('');
+  $('#calStart').onchange=e=>{S.cal.start=+e.target.value;save('calStart',S.cal.start);S.cal.sel=null;R.cal()};
+  $('#lanefilters').innerHTML=LANES.map(([id,n,c])=>`<button class="pill ${S.cal.lanes[id]?'on':''}" data-l="${id}">${n}</button>`).join('');
+  $$('#lanefilters .pill').forEach(b=>b.onclick=()=>{S.cal.lanes[b.dataset.l]=!S.cal.lanes[b.dataset.l];R.cal()});
+  const items=calItems();let h='<div></div>'+Array.from({length:12},(_,m)=>`<div class="mh">${MONTHS[(S.cal.start+m)%12]}<br><span style="font-weight:600">M${m}</span></div>`).join('');
+  LANES.filter(l=>S.cal.lanes[l[0]]).forEach(([id,n,c])=>{
+    h+=`<div class="ln">${n}</div>`;
+    for(let m=0;m<12;m++){h+=`<div class="cell">${items.filter(x=>x.lane===id&&x.m===m).map(x=>`<button class="ev ${S.cal.sel===x.id?'on':''}" style="background:${c}" data-id="${x.id}">${x.n}</button>`).join('')}</div>`}
+  });
+  $('#cal').innerHTML=h;
+  $$('#cal .ev').forEach(b=>b.onclick=()=>{S.cal.sel=+b.dataset.id;R.cal()});
+  const it=items.find(x=>x.id===S.cal.sel);
+  if(!it){$('#calDetail').innerHTML='<h4>Pick a block</h4><p style="margin:6px 0 0;font-size:13.5px">Click any block on the calendar to see its countdown playbook and the metrics to watch.</p>';return}
+  const pb=PLAYBOOK[it.type];
+  $('#calDetail').innerHTML=`<h4>${it.n} · ${MONTHS[(S.cal.start+it.m)%12]}</h4><div class="cols"><div style="grid-column:span 2"><b>Countdown playbook</b><table style="margin-top:6px">${pb.steps.map(([t,x])=>`<tr><td style="width:62px"><span class="chip y">${t}</span></td><td>${x}</td></tr>`).join('')}</table></div><div><b>Metrics to watch</b><div class="row" style="margin-top:8px">${pb.kpi.map(k=>`<span class="chip">${k}</span>`).join('')}</div><p style="font-size:13px;margin-top:12px">Set a numeric target for each metric before the date and write it down. That target is what the retro judges.</p></div></div>`;
+};
+/* team */
+R.team=function(){
+  const W=440,H=440,cx=220,cy=220,rad=160;
+  let s=`<svg class="ringmap" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Partner network">`;
+  TEAMS.forEach((t,i)=>{const a=-Math.PI/2+i/TEAMS.length*Math.PI*2,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#CFDAFB" stroke-width="2"/>`});
+  TEAMS.forEach((t,i)=>{const a=-Math.PI/2+i/TEAMS.length*Math.PI*2,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a),on=i===S.team;
+    s+=`<g data-i="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${t.n}"><circle cx="${x}" cy="${y}" r="42" fill="${on?C.blue:'#fff'}" stroke="${on?C.yellow:C.blue}" stroke-width="${on?4:2}"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${on?'#fff':C.navy}">${t.n}</text></g>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="42" fill="${C.yellow}"/><text x="${cx}" y="${cy-2}" text-anchor="middle" style="font-size:13px;fill:${C.navy}">You</text><text x="${cx}" y="${cy+14}" text-anchor="middle" style="font-size:10px;font-weight:600;fill:${C.navy}">Lorcana digital</text></svg>`;
+  $('#ringmap').innerHTML=s;
+  $$('#ringmap g').forEach(g=>{g.onclick=()=>{S.team=+g.dataset.i;R.team()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){S.team=+g.dataset.i;R.team()}}});
+  const t=TEAMS[S.team];
+  $('#teamDetail').innerHTML=`<h3>${t.n}</h3><p class="sub">Rhythm: ${t.c}</p><b style="font-size:13px">What you need from them</b><ul style="margin:6px 0 12px;font-size:13.5px">${t.g.map(x=>`<li>${x}</li>`).join('')}</ul><b style="font-size:13px">What they need from you</b><ul style="margin:6px 0 12px;font-size:13.5px">${t.y.map(x=>`<li>${x}</li>`).join('')}</ul><div class="warnbox"><b>Influence tip:</b> ${t.tip}</div>`;
+  const el=$('#ready');checklist(el,'ready',READY);
+  const draw=()=>{const[c,n]=el.count();$('#readyRing').innerHTML=ringSvg(c/n,'Readiness')};el.onprogress=draw;draw();
+};
+/* plan */
+R.plan=function(){
+  $('#plan').innerHTML=PLAN.map((p,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${p.t}</h3><span id="pr${i}"></span></div><div id="pl${i}"></div></div>`).join('');
+  PLAN.forEach((p,i)=>{const el=$('#pl'+i);checklist(el,'plan'+i,p.items);const draw=()=>{const[c,n]=el.count();$('#pr'+i).innerHTML=`<span class="chip ${c===n?'good':''}">${c}/${n}</span>`};el.onprogress=draw;draw()});
+};
+
+/* ---------- boot ---------- */
+buildTabs();
+$('#ph-launch').onclick=()=>setPhase('launch');
+$('#ph-live').onclick=()=>setPhase('live');
+document.querySelector('#tab-mission').classList.add('on');
+R.mission();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(['ret','sim','ibev'].includes(S.tab))R[S.tab]()},200)});
+window.__S=S;window.__model=model;window.__PRESET=PRESET;
+</script>
+</body>
+</html>

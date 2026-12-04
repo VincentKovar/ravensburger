@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorcana Digital Launch Command Center</title>
+<link rel="stylesheet" href="lib/styles.css">
+</head>
+<body>
+<a href="#view" id="skip" class="sr">Skip to the content</a>
+<p class="banner">Unofficial candidate project. Public, assumed and synthetic data only. Not affiliated with Ravensburger or Disney.</p>
+<header class="top">
+  <h1>Lorcana Digital Launch Command Center</h1>
+  <div class="row">
+    <button type="button" class="pill" data-phase="launch" aria-pressed="true">Launch phase</button>
+    <button type="button" class="pill" data-phase="live" aria-pressed="false">Live-service phase</button>
+    <button type="button" class="pill primary" data-walk="0">Start walkthrough</button>
+    <button type="button" id="legendBtn" class="pill" aria-expanded="false" aria-controls="legend">Tag legend and filters</button>
+    <a href="legacy/dashboard-v1.html">First version (no badges)</a>
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</header>
+<div id="legend" class="legend" hidden></div>
+<aside id="walk" class="card" aria-live="polite" hidden></aside>
+<main id="view" tabindex="-1">Loading data.</main>
+<dialog id="card" aria-label="Details"><div id="cardBody"></div><form method="dialog"><button class="pill">Close</button></form></dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+{
+  "status_legend": {
+    "live_public": "Works today with public data or a free key. Show a green dot.",
+    "pending_auth": "Needs the user own account or key. Highlight in amber. Click opens the connection dialog.",
+    "paid_pending": "Needs a paid subscription. Highlight in amber with a price tag. Click opens the dialog.",
+    "proprietary_pending": "Internal Ravensburger systems or data. Highlight in red with a lock icon. Click opens the dialog and explains that a candidate cannot connect without employer approval.",
+    "experimental": "Community built or unverified. Highlight in grey with a flask icon."
+  },
+  "generated": "2026-12-04",
+  "note": "This file is the source of truth for the Connector Hub. Never place secrets in this file or in the browser.",
+  "records": [
+    {
+      "id": "lorcast",
+      "name": "Lorcast API",
+      "category": "card data and prices",
+      "status": "live_public",
+      "provides": "Sets, cards, daily USD prices, TCGplayer IDs, image URIs",
+      "auth_method": "None (no key)",
+      "cost": "Free",
+      "rate_limits_or_terms": "Asks for 50 to 100 ms between calls; cache 24 hours; prices update daily; beta",
+      "solo_realism": "High",
+      "mcp": {
+        "official": false,
+        "notes": "No Lorcana MCP server found. A small custom MCP wrapper is feasible for non-commercial use under the Ravensburger Community Code."
+      },
+      "feeds_dashboard": [
+        "pulse.card_prices",
+        "calendar.physical_sets"
+      ],
+      "fallback_when_not_connected": "Cached snapshot in data/live/lorcast_cache.json",
+      "docs_url": "https://lorcast.com/docs/api",
+      "modal": {},
+      "notes": "Link to official images, never rehost them.",
+      "fallback_status": "TBA"
+    },
+    {
+      "id": "lorcanajson",
+      "name": "LorcanaJSON and lorcana-api.com",
+      "category": "card data",
+      "status": "live_public",
+      "provides": "Open card data without prices",
+      "auth_method": "None",
+      "cost": "Free, community maintained",
+      "rate_limits_or_terms": "Community project",
+      "solo_realism": "High",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "pulse.card_metadata"
+      ],
+      "fallback_when_not_connected": "Snapshot in data/live",
+      "docs_url": null,
+      "modal": {},
+      "notes": null,
+      "fallback_status": "TBA"
+    },
+    {
+      "id": "lorcana-prices",
+      "name": "Lorcana-prices.com (TCGGO)",
+      "category": "prices",
+      "status": "pending_auth",
+      "provides": "Cardmarket EU prices and history",
+      "auth_method": "API key",
+      "cost": "Free tier 100 requests a day, 30 a minute; paid tiers",
+      "rate_limits_or_terms": "Free tier limits",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "pulse.eu_prices"
+      ],
+      "fallback_when_not_connected": "Lorcast prices only",
+      "docs_url": "https://www.lorcana-prices.com/",
+      "modal": {
+        "title": "Connect Lorcana-prices.com",
+        "body": "Adds EU Cardmarket price history. Create a free key on their site and paste it into your server-side .env file. The dashboard never stores the key in your browser.",
+        "primary_action": "Open key page",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "TBA"
+    },
+    {
+      "id": "tcgplayer",
+      "name": "TCGplayer API",
+      "category": "prices",
+      "status": "pending_auth",
+      "provides": "US marketplace prices",
+      "auth_method": "Application and key",
+      "cost": "Historically closed to new developers (verify)",
+      "rate_limits_or_terms": "Verify current terms",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "pulse.us_prices"
+      ],
+      "fallback_when_not_connected": "Use the TCGplayer IDs from Lorcast to link out",
+      "docs_url": "https://docs.tcgplayer.com",
+      "modal": {
+        "title": "TCGplayer API access",
+        "body": "TCGplayer has historically not issued keys to new developers. Check current terms. Until then the dashboard uses Lorcast prices.",
+        "primary_action": "Check access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "TBA"
+    },
+    {
+      "id": "gameanalytics-hub",
+      "name": "GameAnalytics Benchmarks Hub",
+      "category": "benchmarks",
+      "status": "live_public",
+      "provides": "Monthly retention, stickiness, ARPPU and ARPDAU percentiles",
+      "auth_method": "None for the public hub",
+      "cost": "Free",
+      "rate_limits_or_terms": "Public pages; copy figures with date and sample basis",
+      "solo_realism": "High",
+      "mcp": {
+        "official": true,
+        "notes": "GameAnalytics advertises an MCP server that needs an account with game data. Verify."
+      },
+      "feeds_dashboard": [
+        "kpi.defaults"
+      ],
+      "fallback_when_not_connected": "data/benchmarks.json",
+      "docs_url": "https://www.gameanalytics.com/benchmarks-hub",
+      "modal": {},
+      "notes": null,
+      "fallback_status": "researched"
+    },
+    {
+      "id": "newzoo",
+      "name": "Newzoo public summaries",
+      "category": "market intelligence",
+      "status": "live_public",
+      "provides": "Global market size, platform split, players and spenders (public press summaries)",
+      "auth_method": "None for public summaries",
+      "cost": "Free summaries; full reports are paid",
+      "rate_limits_or_terms": "Full Global Games Market Report is a paid product",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "market.overview"
+      ],
+      "fallback_when_not_connected": "data/market.json",
+      "docs_url": "https://www.pocketgamer.biz/no-single-model-for-growth-says-newzoo/",
+      "modal": {},
+      "notes": "Dashboard uses public summaries only.",
+      "fallback_status": "researched"
+    },
+    {
+      "id": "newzoo-full",
+      "name": "Newzoo full reports and data",
+      "category": "market intelligence",
+      "status": "paid_pending",
+      "provides": "Full forecasts, segment data, player surveys",
+      "auth_method": "Subscription login",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Licensed content: do not redistribute",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "market.deep_dive"
+      ],
+      "fallback_when_not_connected": "Public summaries in data/market.json",
+      "docs_url": null,
+      "modal": {
+        "title": "Newzoo full reports",
+        "body": "The full Global Games Market Report and player data are licensed. The dashboard shows public summaries only. If your employer holds a license, connect through their portal.",
+        "primary_action": "Request access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "researched"
+    },
+    {
+      "id": "vgi",
+      "name": "Video Game Insights (VG Insights)",
+      "category": "Steam market intelligence",
+      "status": "paid_pending",
+      "provides": "Steam revenue and units estimates, genre analytics, top charts, wishlists",
+      "auth_method": "Account login; sign-in moves to Sensor Tower",
+      "cost": "Free sign-up shows limited data; Indie or Business subscription unlocks revenue",
+      "rate_limits_or_terms": "Subscription terms",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "steam.genre_analytics",
+        "steam.competitor_revenue"
+      ],
+      "fallback_when_not_connected": "Public VGI articles and reports in data/market.json",
+      "docs_url": "https://vginsights.com",
+      "modal": {
+        "title": "Connect Video Game Insights",
+        "body": "Steam revenue and unit estimates sit behind a subscription. The page says sign-in is moving to Sensor Tower. Until you connect, the dashboard shows public report figures marked researched.",
+        "primary_action": "Sign in with Sensor Tower",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "researched",
+      "env_vars": [
+        "VGI_API_KEY"
+      ]
+    },
+    {
+      "id": "steam-public",
+      "name": "Steam Web API (public)",
+      "category": "Steam",
+      "status": "live_public",
+      "provides": "News, global achievement percentages and other public interfaces",
+      "auth_method": "Free Steam Web API key for some interfaces",
+      "cost": "Free",
+      "rate_limits_or_terms": "Rate limited; limited public data",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "steam.public_signals"
+      ],
+      "fallback_when_not_connected": "Skip",
+      "docs_url": "https://partner.steamgames.com/doc/webapi_overview",
+      "modal": {},
+      "notes": null,
+      "fallback_status": "TBA",
+      "env_vars": [
+        "STEAM_WEB_API_KEY"
+      ]
+    },
+    {
+      "id": "steam-partner",
+      "name": "Steamworks partner API",
+      "category": "Steam",
+      "status": "proprietary_pending",
+      "provides": "Sales, wishlist reporting, microtransaction reports for the publisher own titles",
+      "auth_method": "Publisher key from a Steamworks account",
+      "cost": "Steam Direct fee for a new product",
+      "rate_limits_or_terms": "Private to the publisher account",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "steam.wishlists",
+        "steam.sales"
+      ],
+      "fallback_when_not_connected": "Synthetic wishlist funnel clearly tagged synthetic",
+      "docs_url": "https://partner.steamgames.com/doc/webapi_overview",
+      "modal": {
+        "title": "Steamworks publisher data",
+        "body": "Wishlists and sales are private to the publisher that owns the Steam app. A candidate cannot read Lorcana data here. The dashboard shows a synthetic wishlist funnel until an authorized Ravensburger user connects.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": "Digital Lorcana PC store plans are TBA.",
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "STEAMWORKS_PUBLISHER_KEY"
+      ]
+    },
+    {
+      "id": "sensor-tower",
+      "name": "Sensor Tower",
+      "category": "app intelligence",
+      "status": "paid_pending",
+      "provides": "Downloads and revenue estimates for competitor apps",
+      "auth_method": "Subscription login",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Licensed data",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "comps.revenue",
+        "comps.downloads"
+      ],
+      "fallback_when_not_connected": "Public Sensor Tower and PocketGamer.biz posts in data/comps.json",
+      "docs_url": "https://sensortower.com",
+      "modal": {
+        "title": "Connect Sensor Tower",
+        "body": "Competitor downloads and revenue estimates need a subscription. Until connected, the dashboard shows figures from public articles marked researched, with gross or net noted.",
+        "primary_action": "Sign in",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "researched",
+      "env_vars": [
+        "SENSOR_TOWER_TOKEN"
+      ]
+    },
+    {
+      "id": "appmagic",
+      "name": "AppMagic",
+      "category": "app intelligence",
+      "status": "paid_pending",
+      "provides": "Net revenue and download estimates",
+      "auth_method": "Subscription login",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Licensed data",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "comps.revenue"
+      ],
+      "fallback_when_not_connected": "Public articles",
+      "docs_url": "https://appmagic.rocks",
+      "modal": {
+        "title": "Connect AppMagic",
+        "body": "AppMagic reports net revenue estimates and is often cited by trade press. Needs a subscription.",
+        "primary_action": "Sign in",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "TBA",
+      "env_vars": [
+        "APPMAGIC_API_KEY"
+      ]
+    },
+    {
+      "id": "appfigures",
+      "name": "Appfigures",
+      "category": "app intelligence",
+      "status": "paid_pending",
+      "provides": "App store rankings, revenue estimates and reviews",
+      "auth_method": "API key and subscription",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Plan limits",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "comps.rankings"
+      ],
+      "fallback_when_not_connected": "Public store rankings",
+      "docs_url": "https://appfigures.com",
+      "modal": {
+        "title": "Connect Appfigures",
+        "body": "Rankings and review streams for competitor apps. Needs a subscription key.",
+        "primary_action": "Add key",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "TBA",
+      "env_vars": [
+        "APPFIGURES_API_KEY"
+      ]
+    },
+    {
+      "id": "app-store-connect",
+      "name": "Apple App Store Connect",
+      "category": "first-party store data",
+      "status": "proprietary_pending",
+      "provides": "Installs, revenue, conversion and retention for the publisher apps",
+      "auth_method": "API key issued to the app owner",
+      "cost": "Free for owners",
+      "rate_limits_or_terms": "Owner only",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "kpi.installs",
+        "kpi.revenue"
+      ],
+      "fallback_when_not_connected": "Synthetic cohorts tagged synthetic",
+      "docs_url": null,
+      "modal": {
+        "title": "Apple App Store Connect",
+        "body": "Only the owner of the app can connect this. The digital Lorcana app is not published. An authorized Ravensburger user would connect with an App Store Connect API key.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "APP_STORE_CONNECT_KEY_ID",
+        "APP_STORE_CONNECT_ISSUER_ID"
+      ]
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play Console",
+      "category": "first-party store data",
+      "status": "proprietary_pending",
+      "provides": "Installs, revenue and ratings for the publisher apps",
+      "auth_method": "Service account issued to the app owner",
+      "cost": "Free for owners",
+      "rate_limits_or_terms": "Owner only",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "kpi.installs",
+        "kpi.revenue"
+      ],
+      "fallback_when_not_connected": "Synthetic cohorts",
+      "docs_url": null,
+      "modal": {
+        "title": "Google Play Console",
+        "body": "Only the owner of the app can connect this. The app is not published.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_PATH"
+      ]
+    },
+    {
+      "id": "mmp",
+      "name": "Attribution: AppsFlyer, Adjust or Singular",
+      "category": "attribution",
+      "status": "proprietary_pending",
+      "provides": "Installs by channel and campaign, CPI, D7 and D30 ROAS",
+      "auth_method": "Company account and API token",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Company data",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "funnel.cpi",
+        "roas"
+      ],
+      "fallback_when_not_connected": "Synthetic channel data tagged synthetic",
+      "docs_url": null,
+      "modal": {
+        "title": "Attribution partner",
+        "body": "Which attribution tool Ravensburger uses is unknown. Connect with a company token once known.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "MMP_API_TOKEN"
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Product analytics: Amplitude, Mixpanel, Firebase, BigQuery",
+      "category": "product analytics",
+      "status": "proprietary_pending",
+      "provides": "Retention, funnels and events from the live game",
+      "auth_method": "Company workspace login",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Company data",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false,
+        "notes": "Google MCP Toolbox for Databases covers BigQuery. Verify current availability."
+      },
+      "feeds_dashboard": [
+        "retention",
+        "engagement"
+      ],
+      "fallback_when_not_connected": "Synthetic cohorts",
+      "docs_url": null,
+      "modal": {
+        "title": "Product analytics",
+        "body": "Needs the game telemetry, which does not exist yet. The dashboard shows synthetic cohorts built from GameAnalytics percentiles.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic"
+    },
+    {
+      "id": "ads",
+      "name": "Ad platforms: Meta, Google, TikTok, Apple Search Ads, AppLovin, Unity",
+      "category": "paid media",
+      "status": "proprietary_pending",
+      "provides": "Spend, impressions, CPI and creative results",
+      "auth_method": "OAuth to a company ad account",
+      "cost": "Needs live spend",
+      "rate_limits_or_terms": "Company data",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false,
+        "notes": "Ad platform MCP servers are mostly community built. Experimental."
+      },
+      "feeds_dashboard": [
+        "channel_mix",
+        "funnel"
+      ],
+      "fallback_when_not_connected": "Synthetic channel data",
+      "docs_url": null,
+      "modal": {
+        "title": "Ad platform accounts",
+        "body": "Needs a company ad account with spend. Use OAuth from the connection dialog once access is approved.",
+        "primary_action": "Connect with OAuth",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic"
+    },
+    {
+      "id": "crm",
+      "name": "CRM and lifecycle: Braze, Klaviyo, Customer.io",
+      "category": "CRM",
+      "status": "proprietary_pending",
+      "provides": "Email and push performance, pre-registration list growth",
+      "auth_method": "Company workspace login",
+      "cost": "Paid",
+      "rate_limits_or_terms": "Company data",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "owned_channel",
+        "prereg"
+      ],
+      "fallback_when_not_connected": "Synthetic pre-registration curve",
+      "docs_url": null,
+      "modal": {
+        "title": "CRM and lifecycle",
+        "body": "The sign-up list at DisneyLorcana.com/digital belongs to Ravensburger. Connect your CRM with an approved token.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic"
+    },
+    {
+      "id": "ravensburger-internal",
+      "name": "Ravensburger internal data: Play Hub, Companion app, organized play, sales",
+      "category": "internal",
+      "status": "proprietary_pending",
+      "provides": "Event attendance, app usage, sell-through and CRM audience",
+      "auth_method": "Employer SSO",
+      "cost": "Internal",
+      "rate_limits_or_terms": "Employer approval required",
+      "solo_realism": "None",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "all"
+      ],
+      "fallback_when_not_connected": "Public data plus synthetic data",
+      "docs_url": null,
+      "modal": {
+        "title": "Ravensburger internal systems",
+        "body": "These are internal and password protected. A candidate cannot connect. In the demo this opens an explanation and an employer-approved connection path using SSO on day one.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit API",
+      "category": "community",
+      "status": "pending_auth",
+      "provides": "r/Lorcana posts and comments for sentiment and share of voice",
+      "auth_method": "OAuth app",
+      "cost": "Free tier with rate limits; commercial terms restrictive",
+      "rate_limits_or_terms": "Check terms before storing content",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "sentiment",
+        "share_of_voice"
+      ],
+      "fallback_when_not_connected": "Synthetic sentiment series tagged synthetic",
+      "docs_url": "https://www.reddit.com/dev/api",
+      "modal": {
+        "title": "Connect Reddit",
+        "body": "Create a Reddit app and paste the client ID and secret into your server-side .env file. The dashboard never holds them in the browser.",
+        "primary_action": "Open Reddit app setup",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "REDDIT_CLIENT_ID",
+        "REDDIT_CLIENT_SECRET",
+        "REDDIT_USER_AGENT"
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube Data API v3",
+      "category": "creators",
+      "status": "pending_auth",
+      "provides": "Lorcana creator video counts and views",
+      "auth_method": "API key",
+      "cost": "Free, 10,000 units a day by default",
+      "rate_limits_or_terms": "Quota",
+      "solo_realism": "High",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "creator_yield",
+        "share_of_voice"
+      ],
+      "fallback_when_not_connected": "Synthetic creator series",
+      "docs_url": "https://developers.google.com/youtube/v3",
+      "modal": {
+        "title": "Connect YouTube Data API",
+        "body": "Create a free API key in Google Cloud and place it in your .env file.",
+        "primary_action": "Open Google Cloud",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "YOUTUBE_API_KEY"
+      ]
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch Helix API",
+      "category": "creators",
+      "status": "pending_auth",
+      "provides": "Live viewers by category and top streamers",
+      "auth_method": "App token",
+      "cost": "Free",
+      "rate_limits_or_terms": "Rate limits",
+      "solo_realism": "High",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "creator_yield",
+        "share_of_voice"
+      ],
+      "fallback_when_not_connected": "Synthetic",
+      "docs_url": "https://dev.twitch.tv/docs/api/",
+      "modal": {
+        "title": "Connect Twitch",
+        "body": "Register a Twitch app and place the client ID and secret in your .env file.",
+        "primary_action": "Open Twitch console",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "synthetic",
+      "env_vars": [
+        "TWITCH_CLIENT_ID",
+        "TWITCH_CLIENT_SECRET"
+      ]
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok Research API",
+      "category": "creators",
+      "status": "proprietary_pending",
+      "provides": "Video and hashtag data",
+      "auth_method": "Approved researcher application",
+      "cost": "Free but approval required",
+      "rate_limits_or_terms": "Academic or approved only",
+      "solo_realism": "Low",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "share_of_voice"
+      ],
+      "fallback_when_not_connected": "Skip",
+      "docs_url": null,
+      "modal": {
+        "title": "TikTok Research API",
+        "body": "Limited to approved applicants. Not realistic for a solo user.",
+        "primary_action": "Explain access",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "TBA"
+    },
+    {
+      "id": "google-trends",
+      "name": "Google Trends",
+      "category": "search interest",
+      "status": "experimental",
+      "provides": "Search interest for Lorcana terms",
+      "auth_method": "pytrends is unofficial; an alpha API exists",
+      "cost": "Free",
+      "rate_limits_or_terms": "Unofficial access can break",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": false
+      },
+      "feeds_dashboard": [
+        "awareness"
+      ],
+      "fallback_when_not_connected": "Synthetic",
+      "docs_url": "https://trends.google.com",
+      "modal": {},
+      "notes": null,
+      "fallback_status": "synthetic"
+    },
+    {
+      "id": "google-workspace",
+      "name": "Google Drive, Sheets, Docs, Gmail, Calendar (Claude connectors)",
+      "category": "productivity",
+      "status": "pending_auth",
+      "provides": "Read and write user files, plan calendar and email drafts",
+      "auth_method": "OAuth through the Claude connector",
+      "cost": "Free with the user account",
+      "rate_limits_or_terms": "User consent per action",
+      "solo_realism": "High",
+      "mcp": {
+        "official": true,
+        "notes": "Already available as Claude connectors."
+      },
+      "feeds_dashboard": [
+        "export",
+        "calendar"
+      ],
+      "fallback_when_not_connected": "Local JSON export",
+      "docs_url": null,
+      "modal": {
+        "title": "Connect Google Workspace",
+        "body": "Opens the Claude connector sign-in. The dashboard never sees your password.",
+        "primary_action": "Connect with Google",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "assumed"
+    },
+    {
+      "id": "notion",
+      "name": "Notion (Claude connector)",
+      "category": "productivity",
+      "status": "pending_auth",
+      "provides": "Notes, plans and databases",
+      "auth_method": "OAuth through the Claude connector",
+      "cost": "Free with the user account",
+      "rate_limits_or_terms": "User consent per action",
+      "solo_realism": "High",
+      "mcp": {
+        "official": true
+      },
+      "feeds_dashboard": [
+        "export"
+      ],
+      "fallback_when_not_connected": "Local export",
+      "docs_url": null,
+      "modal": {
+        "title": "Connect Notion",
+        "body": "Opens the Claude connector sign-in.",
+        "primary_action": "Connect with Notion",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "assumed"
+    },
+    {
+      "id": "github",
+      "name": "GitHub (official MCP server or gh CLI)",
+      "category": "source control",
+      "status": "pending_auth",
+      "provides": "Repo, issues, Actions for the scheduled refresh",
+      "auth_method": "Token or OAuth",
+      "cost": "Free",
+      "rate_limits_or_terms": "Standard limits",
+      "solo_realism": "High",
+      "mcp": {
+        "official": true,
+        "notes": "Verify the current official server and auth."
+      },
+      "feeds_dashboard": [
+        "automation"
+      ],
+      "fallback_when_not_connected": "Run refresh locally",
+      "docs_url": null,
+      "modal": {
+        "title": "Connect GitHub",
+        "body": "Needed only for the daily refresh workflow. Use GitHub Secrets for tokens.",
+        "primary_action": "Connect with GitHub",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "assumed"
+    },
+    {
+      "id": "slack-jira-asana",
+      "name": "Slack, Jira and Asana (vendor MCP servers)",
+      "category": "team workflow",
+      "status": "pending_auth",
+      "provides": "Launch readiness tasks and status posts",
+      "auth_method": "OAuth",
+      "cost": "Company plans",
+      "rate_limits_or_terms": "Workspace permissions",
+      "solo_realism": "Medium",
+      "mcp": {
+        "official": true,
+        "notes": "Vendor MCP servers exist. Verify current availability."
+      },
+      "feeds_dashboard": [
+        "readiness"
+      ],
+      "fallback_when_not_connected": "Local checklist",
+      "docs_url": null,
+      "modal": {
+        "title": "Connect team tools",
+        "body": "Optional. Useful on day one at an employer.",
+        "primary_action": "Connect",
+        "secret_handling": "server_side_only"
+      },
+      "notes": null,
+      "fallback_status": "assumed"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "generated": "2026-12-04",
+  "note": "Calculator defaults and planning placeholders from the first dashboard.",
+  "records": [
+    {
+      "id": "PL-preset-launch",
+      "metric": "Launch phase model inputs",
+      "value": {
+        "spend": 1200000,
+        "cpi": 2.4,
+        "organic": 0.55,
+        "conv": 0.03,
+        "arppu": 34,
+        "payRet": 0.8,
+        "d1": 0.38,
+        "d7": 0.16,
+        "d30": 0.07,
+        "incr": 0.75
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "notes": "spend and arppu are gross USD. Rates are shares."
+    },
+    {
+      "id": "PL-preset-live",
+      "metric": "Live-service phase model inputs",
+      "value": {
+        "spend": 450000,
+        "cpi": 2.4,
+        "organic": 1,
+        "conv": 0.03,
+        "arppu": 30,
+        "payRet": 0.85,
+        "d1": 0.42,
+        "d7": 0.21,
+        "d30": 0.11,
+        "incr": 0.55
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "notes": "spend and arppu are gross USD. Rates are shares."
+    },
+    {
+      "id": "PL-funnel",
+      "metric": "Funnel inputs",
+      "value": {
+        "impressions": 1000000,
+        "cpm": 9,
+        "ctr": 0.011,
+        "cvr": 0.28,
+        "acct": 0.82,
+        "tut": 0.64,
+        "d1": 0.65,
+        "pay": 0.09
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-healthy",
+      "metric": "Healthy retention target curve",
+      "value": {
+        "d1": 0.4,
+        "d7": 0.2,
+        "d30": 0.1
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-time",
+      "metric": "Share of effort by function, percent",
+      "value": {
+        "launch": [
+          18,
+          30,
+          14,
+          14,
+          24
+        ],
+        "live": [
+          10,
+          26,
+          24,
+          22,
+          18
+        ]
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-segments",
+      "metric": "Audience segment scores for size, fit and cost to reach",
+      "value": {
+        "Current Lorcana TCG players": "3/5/1",
+        "Lapsed players of other TCGs": "4/4/3",
+        "Disney fans new to TCGs": "5/3/3",
+        "Casual mobile card and strategy gamers": "5/2/4",
+        "Competitive digital TCG players": "2/4/4",
+        "Families who play together": "3/3/2"
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "notes": "Judgment calls. Validate with research, panel or CRM data."
+    },
+    {
+      "id": "PL-ibev",
+      "metric": "IBEV calculator starting inputs",
+      "value": {
+        "cost": 10000,
+        "cm": 0.55,
+        "aov": 14,
+        "opp": 2.4,
+        "conv": 0.03,
+        "sales": 6500,
+        "total": 14000,
+        "next": 6000,
+        "weeks": 8,
+        "weekly_decay": 0.62
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "gross",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-ladder",
+      "metric": "IBEV example rounds as cost and attributed sales",
+      "value": [
+        [
+          10000,
+          6200
+        ],
+        [
+          10000,
+          9100
+        ],
+        [
+          8000,
+          11200
+        ],
+        [
+          8000,
+          12800
+        ],
+        [
+          6000,
+          9800
+        ]
+      ],
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "gross",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-channels",
+      "metric": "Channel planner inputs",
+      "value": {
+        "paid": {
+          "cpi": 3.2,
+          "quality": 0.9,
+          "reference_spend": 400000,
+          "launch_share": 38,
+          "live_share": 30
+        },
+        "owned": {
+          "cpi": 0.9,
+          "quality": 1.15,
+          "reference_spend": 80000,
+          "launch_share": 8,
+          "live_share": 16
+        },
+        "earned": {
+          "cpi": 1.2,
+          "quality": 1.1,
+          "reference_spend": 60000,
+          "launch_share": 7,
+          "live_share": 6
+        },
+        "creator": {
+          "cpi": 2.1,
+          "quality": 1.25,
+          "reference_spend": 150000,
+          "launch_share": 17,
+          "live_share": 15
+        },
+        "platform": {
+          "cpi": 0.8,
+          "quality": 1,
+          "reference_spend": 40000,
+          "launch_share": 4,
+          "live_share": 5
+        },
+        "community": {
+          "cpi": 1.4,
+          "quality": 1.4,
+          "reference_spend": 70000,
+          "launch_share": 12,
+          "live_share": 16
+        },
+        "partner": {
+          "cpi": 1.8,
+          "quality": 1.1,
+          "reference_spend": 120000,
+          "launch_share": 14,
+          "live_share": 12
+        }
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "notes": "Replace with attribution data."
+    },
+    {
+      "id": "PL-mix",
+      "metric": "Budget, diminishing returns and pacing defaults",
+      "value": {
+        "budget": 1200000,
+        "curve_exponent": 0.15,
+        "day": 12,
+        "spent_pct": 52,
+        "days_in_month": 30,
+        "on_pace_points": 5,
+        "watch_points": 12
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-calendar",
+      "metric": "Template year: block timing and countdown playbooks",
+      "value": "Set drops each quarter, features and weekly events on a template schedule",
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "notes": "A planning template, not an announced schedule."
+    },
+    {
+      "id": "PL-rules",
+      "metric": "Rating thresholds used by the calculators",
+      "value": {
+        "ltv_cac_workable": 1.5,
+        "ibev_close_share": 0.7,
+        "sim_months": 12
+      },
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "method": "Carried over from the first dashboard. A planning placeholder, not real data.",
+      "basis_type": "n/a",
+      "confidence": "n/a"
+    },
+    {
+      "id": "PL-activity",
+      "metric": "Example DAU and MAU series",
+      "value": {
+        "launch_base": 120000,
+        "live_base": 210000
+      },
+      "status": "synthetic",
+      "seed": 7,
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "method": "Formula with content-drop bumps in app/modules/retention.js. Not real player data."
+    },
+    {
+      "id": "PL-heat",
+      "metric": "Example cohort retention heatmap",
+      "value": null,
+      "status": "synthetic",
+      "seed": 7,
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "method": "Phase retention inputs with fixed offsets and a set-week bump in app/modules/retention.js."
+    },
+    {
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "id": "PL-sim-ceiling",
+      "metric": "Simulator preset: ceiling case (TCG Pocket shape)",
+      "status": "assumed",
+      "value": {
+        "spend": 1200000,
+        "cpi": 2.4,
+        "organic": 0.55,
+        "year2_spend": 1.0,
+        "conv": 0.05,
+        "arppu": 34,
+        "payRet": 0.88,
+        "d30": 0.018,
+        "year2": -0.68
+      },
+      "method": "Shape from Pokemon TCG Pocket (C-001, B-018). Conversion and payer retention take the high end of B-101 and B-106. Day thirty retention is B-003 P75. Spend, CPI, organic lift and ARPPU come from the launch preset. Not a forecast."
+    },
+    {
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "id": "PL-sim-base",
+      "metric": "Simulator preset: base case (GameAnalytics P75)",
+      "status": "assumed",
+      "value": {
+        "spend": 1200000,
+        "cpi": 2.4,
+        "organic": 0.55,
+        "year2_spend": 1.0,
+        "conv": 0.03,
+        "arppu": 24.84,
+        "payRet": 0.8,
+        "d30": 0.018,
+        "year2": -0.68
+      },
+      "method": "ARPPU is B-005 P75 and day thirty retention is B-003 P75. Year two change is B-110. Other inputs come from the launch preset."
+    },
+    {
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "id": "PL-sim-cautionary",
+      "metric": "Simulator preset: cautionary case (Marvel Snap shape)",
+      "status": "assumed",
+      "value": {
+        "spend": 1200000,
+        "cpi": 2.4,
+        "organic": 0.55,
+        "year2_spend": 1.0,
+        "conv": 0.02,
+        "arppu": 10.46,
+        "payRet": 0.75,
+        "d30": 0.008,
+        "year2": -0.39
+      },
+      "method": "Shape from Marvel Snap (C-004): net mobile revenue fell from 99 to 60 million USD, 2023 to 2024, about 39 percent. Conversion and payer retention take the low end of B-101 and B-106. ARPPU and day thirty retention are P50."
+    },
+    {
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "id": "SYN-prereg",
+      "metric": "Example pre-registration funnel",
+      "status": "synthetic",
+      "seed": 7,
+      "value": {
+        "visitors": 500000,
+        "signup": 0.18,
+        "confirmed": 0.7,
+        "install": 0.35,
+        "first_match": 0.8
+      },
+      "method": "Made-up round rates to show the funnel shape until a CRM connector is live. Not real sign-up data."
+    },
+    {
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "id": "PL-coppa",
+      "metric": "Channel tactics and whether they rely on behavioral targeting",
+      "status": "assumed",
+      "method": "A first judgment for planning, not legal advice. Review with legal before use.",
+      "value": {
+        "paid": [
+          [
+            "Interest or behavior based audiences",
+            true
+          ],
+          [
+            "Lookalike and retargeting audiences",
+            true
+          ],
+          [
+            "Contextual placements next to relevant content",
+            false
+          ]
+        ],
+        "owned": [
+          [
+            "Messages triggered by in-app behavior to unverified ages",
+            true
+          ],
+          [
+            "Site, social posts and patch notes",
+            false
+          ],
+          [
+            "Email to adults who gave consent",
+            false
+          ]
+        ],
+        "earned": [
+          [
+            "Press, reviews and editorial features",
+            false
+          ]
+        ],
+        "creator": [
+          [
+            "Disclosed creator content for general or adult audiences",
+            false
+          ],
+          [
+            "Boosting creator posts with behavioral audiences",
+            true
+          ]
+        ],
+        "platform": [
+          [
+            "Store featuring",
+            false
+          ],
+          [
+            "Personalized store ads",
+            true
+          ]
+        ],
+        "community": [
+          [
+            "Moderated events and local game stores",
+            false
+          ],
+          [
+            "Tracking individuals across communities",
+            true
+          ]
+        ],
+        "partner": [
+          [
+            "Co-marketing without shared player data",
+            false
+          ],
+          [
+            "Sharing audience data with partners",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "SYN-signals",
+      "metric": "Example weekly community mentions",
+      "status": "synthetic",
+      "seed": 7,
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "method": "Made-up weekly mention counts to show the share of voice chart until community connectors are configured. Not real measurements.",
+      "value": {
+        "Disney Lorcana": [
+          410,
+          430,
+          455,
+          620,
+          540,
+          500,
+          510,
+          690
+        ],
+        "Pokemon TCG Pocket": [
+          1500,
+          1450,
+          1480,
+          1520,
+          1470,
+          1600,
+          1490,
+          1510
+        ],
+        "Magic: The Gathering Arena": [
+          620,
+          640,
+          600,
+          610,
+          660,
+          630,
+          650,
+          640
+        ],
+        "Marvel Snap": [
+          220,
+          210,
+          205,
+          215,
+          200,
+          195,
+          190,
+          200
+        ]
+      }
+    },
+    {
+      "id": "PL-rollout",
+      "metric": "Rollout template, bridge options and privacy checklist",
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "n/a",
+      "value": "Planning words, no figures",
+      "method": "A planning template written for this project. Not a Ravensburger plan and not legal advice."
+    },
+    {
+      "id": "PL-digital-plan",
+      "metric": "Default digital launch month for planning",
+      "status": "assumed",
+      "as_of": "2026-12-04",
+      "basis_type": "n/a",
+      "confidence": "low",
+      "value": {
+        "month": 10,
+        "year": 2027
+      },
+      "method": "Picked to sit inside the B-109 timing assumption, no earlier than late 2027. Ravensburger has announced no date."
+    }
+  ]
+}
