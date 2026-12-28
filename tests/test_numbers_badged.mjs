@@ -135,3 +135,11 @@ test('every data card shows readable values', async () => {
   const { cardHtml } = await import('../app/lib/provenance.js');
   for (const r of data.records) assert.doesNotMatch(cardHtml(r.id), /\[object Object\]/, r.id);
 });
+
+test('exports never say null, and an empty channel mix never says NaN', async () => {
+  const { toRows } = await import('../app/lib/provenance.js');
+  for (const r of toRows(data.records.map((x) => x.id))) assert.notEqual(r.value, 'null', r.id);
+  const mix = tabModule('mix'), s = mix.init('launch');
+  for (const id of ['paid', 'owned', 'earned', 'creator', 'platform', 'community', 'partner']) mix.set(s, id, '0');
+  assert.doesNotMatch(mix.results(s, 'launch'), /NaN/);
+});

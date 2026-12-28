@@ -82,7 +82,7 @@ export function cardHtml(id) {
 export function toRows(ids) {
   return ids.map((id) => {
     const r = record(id);
-    return { id, metric: r.metric || r.fact || r.name, value: typeof r.value === 'object' ? JSON.stringify(r.value) : r.value,
+    return { id, metric: r.metric || r.fact || r.name, value: r.value === null ? (r.status === 'TBA' ? 'TBA' : '') : typeof r.value === 'object' ? JSON.stringify(r.value) : r.value,
       tag: r.status, source: r.source_url || r.source_name || r.method || '', as_of: r.as_of, basis: r.basis_type || '' };
   });
 }
