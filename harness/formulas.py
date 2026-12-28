@@ -7,7 +7,7 @@ from __future__ import annotations
 
 
 def ibev(cost: float, margin: float = 1.0) -> float:
-    """Iterative Break-Even Volume for one campaign.
+    """Incremental Break-Even Volume for one campaign.
 
     cost: campaign cost in dollars.
     margin: share of each sales dollar that counts toward repaying the cost.
@@ -30,7 +30,7 @@ def margin_from_fee(fee: float) -> float:
 
 
 def ibev_ladder(rounds, margin: float = 1.0, carry_deficit: bool = True):
-    """Run IBEV across successive campaign rounds (the iterative part).
+    """Run IBEV across successive campaign rounds (the "run in rounds" part).
 
     rounds: list of (cost, attributed_sales) tuples in order.
     carry_deficit: if True, a round must also recover any cumulative deficit

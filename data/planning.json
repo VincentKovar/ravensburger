@@ -539,6 +539,7 @@
         "year": 2027
       },
       "method": "Picked to sit inside the B-109 timing assumption, no earlier than late 2027. Ravensburger has announced no date."
-    }
+    },
+    {"id": "SYN-fit", "metric": "Game-player fit sample week", "status": "synthetic", "as_of": "2026-12-28", "basis_type": "n/a", "confidence": "n/a", "method": "Made-up figures chosen by hand to show how the five fit signals would be read. Not player data and not a forecast.", "value": {"runs": 2.4, "replay": 0.31, "solve": 0.62, "invites": 14, "groups": 120, "mentions": 850, "sentiment": 0.42, "withCodes": 460, "withoutCodes": 390}}
   ]
 }

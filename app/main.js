@@ -18,7 +18,7 @@ function restore(id, s) {
 function keep(id, s) {
   try { for (const k of KEEP[id] || []) localStorage.setItem(`lorc_${id}_${k}`, JSON.stringify(s[k])); } catch { /* storage blocked */ }
 }
-const current = () => (TABS.some(([id]) => id === location.hash.slice(1)) ? location.hash.slice(1) : 'mission');
+const current = () => (TABS.some(([id]) => id === location.hash.slice(1)) ? location.hash.slice(1) : 'fit');
 
 function download(name, text) {
   const a = document.createElement('a');

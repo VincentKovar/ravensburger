@@ -2,7 +2,7 @@
 
 Code: `harness/formulas.py`. Tests: `tests/test_formulas.py`.
 
-## IBEV (Iterative Break-Even Volume)
+## IBEV (Incremental break-even volume, run in rounds)
 IBEV = cost divided by margin.
 - Gross basis: margin 1.0. A 10,000 dollar video needs 10,000 dollars of sales.
 - Net basis: margin = 1 minus platform fee. At 30 percent fee, IBEV is 14,285.71.

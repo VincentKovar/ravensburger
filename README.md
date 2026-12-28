@@ -22,7 +22,7 @@ An unofficial candidate project built for the Ravensburger North America digital
 
 ## What it does
 - **Plan the launch:** player lifecycle, calendar, channel mix, readiness checks and a first ninety days.
-- **Test the money:** a two year revenue simulator and an iterative break-even calculator, with gross and net labeled.
+- **Test the money:** a two year revenue simulator and an incremental break-even calculator that runs in rounds, with gross and net labeled.
 - **Show its evidence:** each number is tagged researched, assumed, synthetic or TBA, and opens to its record.
 - **Respect the audience:** family and under 13 players are treated as possible, with no behavioral targeting features.
 
