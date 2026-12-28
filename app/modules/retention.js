@@ -49,7 +49,7 @@ export function results(s) {
       series: [{ name: 'MAU', color: '#2f78e0', data: mau }, { name: 'DAU', color: '#0b2e8f', data: dau }] })
       + outs([['Latest DAU', compact(dau[last])], ['Latest MAU', compact(mau[last])], ['DAU/MAU', pct(dau[last] / mau[last])]], 'SYN-cohorts'), 'Built from made-up cohorts. Yellow bands mark set weeks.')
     + card('Weekly cohort retention heatmap', tagged('SYN-cohorts', heat(cohorts)))
-    + card('How to test set-week lift', `<ol><li>Pick the metric before the set date, such as returning players or event entry.</li><li>Set the baseline from the ordinary weeks just before it, leaving out holidays and other campaigns.</li><li>Where you can, hold back a comparable region or random group from the campaign.</li><li>Compare the set week with both the baseline and the held-back group.</li><li>Check again later to see if the lift stayed or only moved play earlier.</li></ol>`, 'A lift claim needs something to compare against.')
+    + card('How I would test set-week lift', `<ol><li>Pick the metric before the set date, such as returning players or event entry.</li><li>Set the baseline from the ordinary weeks just before it, leaving out holidays and other campaigns.</li><li>Where you can, hold back a comparable region or random group from the campaign.</li><li>Compare the set week with both the baseline and the held-back group.</li><li>Check again later to see if the lift stayed or only moved play earlier.</li></ol>`, 'A lift claim needs something to compare against.')
     + yearTwo();
 }
 export function set(s, key, value) { s[key] = Number(value); }

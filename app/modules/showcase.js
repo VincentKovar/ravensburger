@@ -10,7 +10,7 @@ export const STEPS = [
   { title: 'The market', tab: 'market', say: 'Public research on the games market, comparable card games and Lorcana as a physical game. Compare any game with what is known about digital Lorcana.', look: 'Open any badge to see the source and its date.' },
   { title: 'The numbers', tab: 'ibev', say: 'A campaign pays for itself only when enough sales come back after store fees. Switch from gross sales to net of fee mix and watch the target rise.', look: 'The Revenue simulator tab carries the same fee mix over two years.' },
   { title: 'The launch plan', tab: 'cal', say: 'Physical card sets sit beside an assumed digital timeline. Change the digital launch month and the plan moves with it.', look: 'The real release date stays marked as unknown.' },
-  { title: 'The first thirty days', tab: 'show', view: 'days', say: 'Learn before changing anything. Each stretch of the first ninety days has outcomes you could check and the data access it needs.', look: 'The fact sheet shows what is still unknown.' },
+  { title: 'The first thirty days', tab: 'show', view: 'days', say: 'Learn before changing anything. For each stretch of the first ninety days, here are things I can check for you and the access I will need.', look: 'The fact sheet shows what is still unknown.' },
 ];
 
 export function barHtml(i) {
@@ -56,8 +56,8 @@ const VIEWS = {
     + card('Unknown', recordRows(['F-101']))
     + card('Pending connections', `<ul>${pending().map((c) => `<li><button type="button" class="ribbon" data-connect="${c.id}"><span data-label>${esc(c.name)}</span></button></li>`).join('')}</ul>`, 'None of these is connected. No insider data is used.'),
   days: () => OUTCOMES.map((o, i) => card(PLAN[i].t, `<ul>${PLAN[i].items.map(([a]) => `<li data-label>${esc(a)}</li>`).join('')}</ul>
-    <p><b>Outcomes you could check</b></p><ul>${o.out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p><b>Access needed</b></p><p>${o.need.map((id) => `<button type="button" class="ribbon" data-connect="${id}">${esc(id.replace(/-/g, ' '))}</button>`).join(' ')}</p>`).replace('<h3>', '<h3 data-label>')).join(''),
+    <p><b>Things I can check for you</b></p><ul>${o.out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p><b>Access I'll need</b></p><p>${o.need.map((id) => `<button type="button" class="ribbon" data-connect="${id}">${esc(id.replace(/-/g, ' '))}</button>`).join(' ')}</p>`).replace('<h3>', '<h3 data-label>')).join(''),
 };
 
 export const init = () => ({ view: 'jd' });

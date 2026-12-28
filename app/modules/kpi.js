@@ -61,9 +61,9 @@ function detail(m, connectors) {
     <p class="big">${num(v.value, v.id)} ${basis(v.id)}</p>
     <p><span data-label>${v.targetLabel}</span>: ${num(v.target, v.targetId)}. ${m.dir === 1 ? 'Higher is better.' : 'Lower is better.'}</p>${extra}
     <h4>Formula</h4><p data-label>${esc(m.formula)}</p><h4>Why it matters</h4><p data-label>${esc(m.why)}</p>
-    <h4>Levers</h4><p data-label>${esc(m.levers)}</p><h4>Habit</h4><p data-label>${esc(m.habit)}</p>
+    <h4>Levers</h4><p data-label>${esc(m.levers)}</p><h4>What I would recommend</h4><p data-label>${esc(m.habit)}</p>
     <h4>Source</h4><p data-label>${esc(source.source_name || source.method)} (as of ${esc(source.as_of)}) ${badge(v.id)}</p>
-    ${ribbon(m.connector)}<h4>What real data would change</h4><p data-label>${c ? `${esc(c.name)} would replace this value with your own figures.` : 'No connector yet.'}</p>`;
+    ${ribbon(m.connector)}<h4>What real data would change</h4><p data-label>${c ? `With access, I can replace this value with real figures from ${esc(c.name)}.` : 'No connector yet.'}</p>`;
 }
 
 export function html(connectors, phase) {
