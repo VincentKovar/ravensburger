@@ -10,7 +10,8 @@ export function init(phase) {
 export const format = (key, v) => (key === 'budget' ? money(v) : key === 'day' ? 'Day ' + v : key === 'spent' ? v + '%' : String(v));
 export const controls = (s) => card('Mix planner', slider('budget', 'Monthly budget', 200000, 3000000, 50000, s.budget, money(s.budget), 'PL-mix')
   + CHANNELS.map((c) => slider(c.id, c.n, 0, 60, 1, s[c.id], String(s[c.id]), 'PL-channels', c.ex)).join('')
-  + '<button type="button" class="pill" data-reset>Load suggested mix for this phase</button>', 'Channel CPIs and quality multipliers are placeholders.')
+  + '<button type="button" class="pill" data-reset>Load suggested mix for this phase</button> <button type="button" class="pill" data-set="preset" data-v="prelaunch">Load prelaunch, owned traffic</button>'
+  + tagged('PL-prelaunch', '<p><small>The prelaunch mix pays no fan sites. Monthly budget stays where you set it.</small></p>'), 'Channel CPIs and quality multipliers are placeholders.')
   + card('Budget pacing check', slider('day', 'Day of month', 1, 30, 1, s.day, 'Day ' + s.day, 'PL-mix') + slider('spent', 'Budget spent', 0, 100, 1, s.spent, s.spent + '%', 'PL-mix'));
 
 export function results(s) {
@@ -34,4 +35,7 @@ export function results(s) {
     'A first judgment for planning. Not legal advice. The budget math above does not change.')
     + card('Pacing result', `<p><b>${verdict}</b></p>` + outs([['Expected spent by now', expected.toFixed(0) + '%'], ['Gap in points', gap.toFixed(0)], ['Gap in dollars', money(Math.abs(gap) / 100 * s.budget)]], id));
 }
-export function set(s, key, value) { s[key] = key === 'coppa' ? Boolean(value) : Number(value); }
+export function set(s, key, value) {
+  if (key === 'preset') Object.assign(s, record('PL-prelaunch').value.mix);
+  else s[key] = key === 'coppa' ? Boolean(value) : Number(value);
+}

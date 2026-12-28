@@ -53,7 +53,7 @@ const FIELDS = [['value', 'Value'], ['unit', 'Unit'], ['source_name', 'Source'],
 // Plain names for the keys inside stored values.
 const NAMES = { paid: 'Paid', owned: 'Owned', earned: 'Earned', creator: 'Creator', platform: 'Platform', community: 'Community', partner: 'Partnership',
   cpi: 'Cost per install (dollars)', quality: 'Player quality multiplier', reference_spend: 'Reference spend (dollars)', launch_share: 'Share at launch (percent)',
-  live_share: 'Share in live service (percent)', launch: 'At launch', live: 'In live service', events: 'Events' };
+  live_share: 'Share in live service (percent)', launch: 'At launch', live: 'In live service', events: 'Events', mix: 'Channel shares (percent)' };
 const name = (k) => NAMES[k] || k;
 const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const nested = (v) => v !== null && typeof v === 'object';

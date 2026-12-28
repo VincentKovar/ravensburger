@@ -143,3 +143,10 @@ test('exports never say null, and an empty channel mix never says NaN', async ()
   for (const id of ['paid', 'owned', 'earned', 'creator', 'platform', 'community', 'partner']) mix.set(s, id, '0');
   assert.doesNotMatch(mix.results(s, 'launch'), /NaN/);
 });
+
+test('the prelaunch preset loads and stays badged', () => {
+  const mix = tabModule('mix'), s = mix.init('launch');
+  mix.set(s, 'preset', 'prelaunch');
+  assert.equal(['paid', 'owned', 'earned', 'creator', 'platform', 'community', 'partner'].reduce((a, k) => a + s[k], 0), 100);
+  assert.deepEqual(loose(mix.controls(s) + mix.results(s, 'launch')), []);
+});
