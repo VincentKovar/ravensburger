@@ -50,11 +50,29 @@ const FIELDS = [['value', 'Value'], ['unit', 'Unit'], ['source_name', 'Source'],
   ['basis_type', 'Gross or net'], ['model', 'Business model'], ['scale', 'Scale'], ['launch', 'Launch'], ['lesson', 'Lesson'], ['prerelease', 'Prerelease'], ['wide', 'Wide release'], ['method', 'Method'], ['seed', 'Seed'], ['notes', 'Notes'], ['conflict', 'Conflict'],
   ['verify_reason', 'Why it needs checking']];
 
+// Plain names for the keys inside stored values.
+const NAMES = { paid: 'Paid', owned: 'Owned', earned: 'Earned', creator: 'Creator', platform: 'Platform', community: 'Community', partner: 'Partnership',
+  cpi: 'Cost per install (dollars)', quality: 'Player quality multiplier', reference_spend: 'Reference spend (dollars)', launch_share: 'Share at launch (percent)',
+  live_share: 'Share in live service (percent)', launch: 'At launch', live: 'In live service', events: 'Events' };
+const name = (k) => NAMES[k] || k;
+const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const nested = (v) => v !== null && typeof v === 'object';
+
+// Turns a stored value into readable HTML. Lists inside lists get one line each.
+function readable(id, v) {
+  if (!nested(v)) return esc(v);
+  if (id === 'PL-ladder') return list(v.map(([cost, sales], i) => esc(`Round ${i + 1}: cost ${cost}, sales ${sales}`)));
+  if (id === 'PL-coppa' && Array.isArray(v[0])) return list(v.map(([text, risky]) => esc(risky ? `${text} (relies on behavioral targeting)` : text)));
+  if (Array.isArray(v)) return v.some(nested) ? list(v.map((x) => readable(id, x))) : esc(v.join(', '));
+  const rows = Object.entries(v).map(([k, x]) => `${nested(x) ? `<b>${esc(name(k))}</b>` : `${esc(name(k))}:`} ${readable(id, x)}`);
+  return Object.values(v).some(nested) ? list(rows) : rows.join(', ');
+}
+
 export function cardHtml(id) {
   const r = record(id);
   const rows = FIELDS.filter(([k]) => r[k] !== undefined && r[k] !== null && r[k] !== '').map(([k, label]) => {
     const v = r[k];
-    let shown = esc(typeof v === 'object' ? Object.entries(v).map(([a, b]) => `${a}: ${b}`).join(', ') : v);
+    let shown = readable(r.id, v);
     if (k.endsWith('_url') && /^https:\/\//.test(v)) shown = `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
     return `<dt>${label}</dt><dd>${shown}</dd>`;
   }).join('');

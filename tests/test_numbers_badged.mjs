@@ -130,3 +130,8 @@ test('M6 showcase: every view and step is badged, links work, banner is present'
     assert.match(readFileSync(new URL(`../app/${page}`, import.meta.url), 'utf8'), /Not affiliated with (or endorsed by )?Ravensburger or Disney/i, page);
   }
 });
+
+test('every data card shows readable values', async () => {
+  const { cardHtml } = await import('../app/lib/provenance.js');
+  for (const r of data.records) assert.doesNotMatch(cardHtml(r.id), /\[object Object\]/, r.id);
+});
